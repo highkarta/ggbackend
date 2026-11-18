@@ -1,53 +1,43 @@
 package ggbackend.model;
-import java.util.List;
-import java.util.ArrayList;
 
 public class Route {
-    private int routeId; //[cite: 1]
-    private String title; //[cite: 1]
-    private double distance; //[cite: 1]
-    private double elevationGain; //[cite: 1]
-    private String estTime; //[cite: 1]
-    private String terrain; //[cite: 1]
-    private double rating; //[cite: 1]
-    private String bestSeason; //[cite: 1]
+    private String routeId;
+    private String title;
+    private String imageUrl;
+    private int ridersCount;
+    private String difficulty;
+    private String terrain;
+    private double distanceKm;
+    private double elevationGainM;
+    private String estTime;
+    private double rating;
+    private String bestSeason;
 
-    public Route() {}
-
-    public Route(int routeId, String title, double distance, double elevationGain, String estTime, String terrain, double rating, String bestSeason) {
+    public Route(String routeId, String title, String imageUrl, int ridersCount,
+                 String difficulty, String terrain, double distanceKm,
+                 double elevationGainM, String estTime, double rating, String bestSeason) {
         this.routeId = routeId;
         this.title = title;
-        this.distance = distance;
-        this.elevationGain = elevationGain;
-        this.estTime = estTime;
+        this.imageUrl = imageUrl;
+        this.ridersCount = ridersCount;
+        this.difficulty = difficulty;
         this.terrain = terrain;
+        this.distanceKm = distanceKm;
+        this.elevationGainM = elevationGainM;
+        this.estTime = estTime;
         this.rating = rating;
         this.bestSeason = bestSeason;
     }
 
-    public String getDetails() {
-        return "Route Details"; //[cite: 1]
-    }
-
-    public List<Checklist> getChecklist() {
-        return new ArrayList<>(); //[cite: 1]
-    }
-
-    // Getters and Setters
-    public int getRouteId() { return routeId; }
-    public void setRouteId(int routeId) { this.routeId = routeId; }
+    public String getRouteId() { return routeId; }
     public String getTitle() { return title; }
-    public void setTitle(String title) { this.title = title; }
-    public double getDistance() { return distance; }
-    public void setDistance(double distance) { this.distance = distance; }
-    public double getElevationGain() { return elevationGain; }
-    public void setElevationGain(double elevationGain) { this.elevationGain = elevationGain; }
-    public String getEstTime() { return estTime; }
-    public void setEstTime(String estTime) { this.estTime = estTime; }
+    public String getImageUrl() { return imageUrl; }
+    public int getRidersCount() { return ridersCount; }
+    public String getDifficulty() { return difficulty; }
     public String getTerrain() { return terrain; }
-    public void setTerrain(String terrain) { this.terrain = terrain; }
+    public double getDistanceKm() { return distanceKm; }
+    public double getElevationGainM() { return elevationGainM; }
+    public String getEstTime() { return estTime; }
     public double getRating() { return rating; }
-    public void setRating(double rating) { this.rating = rating; }
     public String getBestSeason() { return bestSeason; }
-    public void setBestSeason(String bestSeason) { this.bestSeason = bestSeason; }
 }

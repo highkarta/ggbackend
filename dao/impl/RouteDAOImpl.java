@@ -15,18 +15,23 @@ public class RouteDAOImpl implements RouteDAO {
 
     @Override
     public void addRoute(Route route) {
-        String sql = "INSERT INTO routes (title, distance, elevation_gain, est_time, terrain, rating, best_season) VALUES (?, ?, ?, ?, ?, ?, ?)";
+        String sql = "INSERT INTO routes (route_id, title, image_url, riders_count, difficulty, terrain, distance_km, elevation_gain_m, est_time, rating, best_season) " +
+                     "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
 
         try (Connection conn = DBConnection.getConnection();
              PreparedStatement pstmt = conn.prepareStatement(sql)) {
 
-            pstmt.setString(1, route.getTitle());
-            pstmt.setDouble(2, route.getDistance());
-            pstmt.setDouble(3, route.getElevationGain());
-            pstmt.setString(4, route.getEstTime());
-            pstmt.setString(5, route.getTerrain());
-            pstmt.setDouble(6, route.getRating());
-            pstmt.setString(7, route.getBestSeason());
+            pstmt.setString(1, route.getRouteId());
+            pstmt.setString(2, route.getTitle());
+            pstmt.setString(3, route.getImageUrl());
+            pstmt.setInt(4, route.getRidersCount());
+            pstmt.setString(5, route.getDifficulty());
+            pstmt.setString(6, route.getTerrain());
+            pstmt.setDouble(7, route.getDistanceKm());
+            pstmt.setDouble(8, route.getElevationGainM());
+            pstmt.setString(9, route.getEstTime());
+            pstmt.setDouble(10, route.getRating());
+            pstmt.setString(11, route.getBestSeason());
 
             pstmt.executeUpdate();
             System.out.println("Route saved: " + route.getTitle());
@@ -46,12 +51,15 @@ public class RouteDAOImpl implements RouteDAO {
 
             while (rs.next()) {
                 Route route = new Route(
-                    rs.getInt("route_id"),
+                    rs.getString("route_id"),
                     rs.getString("title"),
-                    rs.getDouble("distance"),
-                    rs.getDouble("elevation_gain"),
-                    rs.getString("est_time"),
+                    rs.getString("image_url"),
+                    rs.getInt("riders_count"),
+                    rs.getString("difficulty"),
                     rs.getString("terrain"),
+                    rs.getDouble("distance_km"),
+                    rs.getDouble("elevation_gain_m"),
+                    rs.getString("est_time"),
                     rs.getDouble("rating"),
                     rs.getString("best_season")
                 );

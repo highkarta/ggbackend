@@ -10,23 +10,17 @@ public class Main {
     public static void main(String[] args) {
         RouteDAO routeDAO = new RouteDAOImpl();
 
-        // 1. Insert a test route into MySQL
-        Route testRoute = new Route(
-            0,
-            "Kasauli Hills Loop",
-            65.5,
-            1200.0,
-            "2.5 hrs",
-            "Mountains",
-            4.8,
-            "Winter"
-        );
-        routeDAO.addRoute(testRoute);
-
-        // 2. Fetch and display all routes from MySQL
         List<Route> routes = routeDAO.getAllRoutes();
+        System.out.println("Total Routes Found: " + routes.size());
+        System.out.println("------------------------------------------------------------------");
         for (Route r : routes) {
-            System.out.println(r.getRouteId() + " | " + r.getTitle() + " | Rating: " + r.getRating());
+            System.out.printf("%-8s | %-22s | %-12s | %-8s | %.1f★%n",
+                r.getRouteId(),
+                r.getTitle(),
+                r.getDifficulty(),
+                r.getTerrain(),
+                r.getRating()
+            );
         }
     }
 }
