@@ -1,5 +1,5 @@
 package ggbackend.dao;
 
-public class RiderDAO {
-    
+public interface RiderDAO { //[cite: 1]
+    // Add CRUD method signatures here
 }

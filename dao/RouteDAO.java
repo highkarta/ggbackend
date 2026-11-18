@@ -1,5 +1,5 @@
 package ggbackend.dao;
 
-public class RouteDAO {
+public interface RouteDAO {
     
 }

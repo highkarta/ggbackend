@@ -1,5 +1,5 @@
 package ggbackend.dao;
 
-public class CustomBikeDAO {
+public interface CustomBikeDAO {
     
 }
