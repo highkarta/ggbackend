@@ -1,7 +1,7 @@
 package ggbackend.model;
 
-public class Admin extends User { //[cite: 1]
-    private int adminId; //[cite: 1]
+public class Admin extends User {
+    private int adminId;
 
     public Admin() {}
 
@@ -11,19 +11,15 @@ public class Admin extends User { //[cite: 1]
     }
 
     public void reviewAccessRequests() {
-        // Implementation[cite: 1]
     }
 
     public void approveCreatorPost(CommunityPost post) {
-        // Implementation[cite: 1]
     }
 
     public void configureMerchStore() {
-        // Implementation[cite: 1]
     }
 
     public void viewSystemAnalytics() {
-        // Implementation[cite: 1]
     }
 
     // Getters and Setters

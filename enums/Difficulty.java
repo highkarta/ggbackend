@@ -1,7 +1,7 @@
 /**
  * Difficulty
  */
-enum Difficulty {
+public enum Difficulty {
     EASY,
     MODERATE,
     CHALLENGING,

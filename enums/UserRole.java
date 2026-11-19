@@ -1,7 +1,7 @@
 /**
  * UserRole
  */
-enum UserRole {
+public enum UserRole {
     RIDERS,
     CREATORS,
     ADMINS,
