@@ -60,3 +60,171 @@ INSERT INTO routes (route_id, title, image_url, riders_count, difficulty, terrai
 ('route-10', 'Konkan Highway', 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80', 9810, 'Intermediate', 'Coastal', 1550, 600, '28-30 hrs', 4.8, 'Nov – Feb'),
 ('route-11', 'Nandi Hills Climb', 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=800&q=80', 15200, 'Intermediate', 'Paved', 2300, 400, '40-42 hrs', 4.5, 'Sep – Feb'),
 ('route-12', 'Sach Pass Adventure', 'https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=800&q=80', 1420, 'Expert', 'Off-Road', 480, 3100, '13-15 hrs', 4.9, 'Jul – Oct');
+
+Select * from routes;
+USE gear_and_ghats;
+
+DROP TABLE IF EXISTS route_waypoints;
+
+CREATE TABLE route_waypoints (
+    waypoint_id INT AUTO_INCREMENT PRIMARY KEY,
+    route_id VARCHAR(50) NOT NULL,
+    name VARCHAR(100) NOT NULL,
+    type VARCHAR(50),
+    description TEXT,
+    latitude DOUBLE NOT NULL,
+    longitude DOUBLE NOT NULL,
+    FOREIGN KEY (route_id) REFERENCES routes(route_id) ON DELETE CASCADE
+);
+
+INSERT INTO route_waypoints (route_id, name, type, description, latitude, longitude) VALUES
+('route-1', 'Pangong Lake', 'Lake', 'A spectacular high-altitude lake known for its changing shades of blue.', 33.7595, 78.6674),
+('route-1', 'Nubra Valley', 'Valley', 'Explore wide valleys, mountain scenery, and the sand dunes near Hunder.', 34.6853, 77.5644),
+('route-1', 'Thiksey Monastery', 'Monastery', 'A hilltop monastery with traditional architecture and views of the Indus Valley.', 34.0578, 77.6675),
+
+('route-2', 'Doddabetta Peak', 'Viewpoint', 'A popular high point offering expansive views of the Nilgiri Hills.', 11.4001, 76.7359),
+('route-2', 'Ooty Botanical Gardens', 'Garden', 'A landscaped garden with diverse plants and peaceful walking paths.', 11.4167, 76.7114),
+('route-2', 'Coonoor', 'Hill town', 'Explore tea gardens, green hills, and quiet viewpoints.', 11.353, 76.7959),
+
+('route-3', 'Sissu', 'Village', 'A mountain village surrounded by waterfalls and Himalayan scenery.', 32.484, 77.1606),
+('route-3', 'Jispa', 'Riverside stop', 'A peaceful stop along the Bhaga River, often used by travelers.', 32.6465, 77.1684),
+('route-3', 'More Plains', 'High-altitude landscape', 'An expansive high-altitude plateau with sweeping mountain views.', 33.3, 78.0),
+
+('route-4', 'Key Monastery', 'Monastery', 'A famous hilltop monastery overlooking the Spiti River valley.', 32.2985, 78.0081),
+('route-4', 'Kibber Village', 'Village', 'A high-altitude village surrounded by rugged mountain scenery.', 32.3634, 78.0106),
+('route-4', 'Chandratal Lake', 'Lake', 'A beautiful alpine lake reached by seasonal mountain roads and trails.', 32.4756, 77.6163),
+
+('route-5', 'Tea Museum', 'Museum', 'Discover the region''s tea-growing history and processing traditions.', 10.0892, 77.0597),
+('route-5', 'Mattupetty Dam', 'Lake and dam', 'Enjoy reservoir views surrounded by green hills.', 10.105, 77.1268),
+('route-5', 'Top Station', 'Viewpoint', 'A popular viewpoint with expansive views across the Western Ghats.', 10.1262, 77.2486),
+
+('route-6', 'Zuluk Viewpoint', 'Viewpoint', 'See the famous series of winding mountain bends.', 27.275, 88.78),
+('route-6', 'Thambi Viewpoint', 'Viewpoint', 'A well-known viewpoint overlooking the hairpin bends and surrounding hills.', 27.2758, 88.805),
+('route-6', 'Nathang Valley', 'Valley', 'A high-altitude valley with wide-open landscapes and changing seasonal colors.', 27.332, 88.805),
+
+('route-7', 'Aliyar Dam', 'Dam', 'A scenic reservoir near the foothills of the Western Ghats.', 10.478, 76.973),
+('route-7', 'Valparai Tea Estates', 'Tea plantation', 'Ride through green tea estates and peaceful mountain scenery.', 10.326, 76.951),
+('route-7', 'Loam''s View Point', 'Viewpoint', 'A scenic stop overlooking the surrounding hills and winding roads.', 10.465, 76.973),
+
+('route-8', 'White Rann', 'Salt desert', 'Experience the vast white salt flats, especially beautiful around sunset.', 23.833, 69.8),
+('route-8', 'Kalo Dungar', 'Viewpoint', 'A high point offering broad views of the surrounding Rann.', 23.833, 69.53),
+('route-8', 'Bhuj', 'Heritage town', 'Explore local crafts, markets, and regional heritage.', 23.241, 69.6669),
+
+('route-9', 'Abbey Falls', 'Waterfall', 'A popular waterfall set amid lush greenery and coffee plantations.', 12.4588, 75.721),
+('route-9', 'Raja''s Seat', 'Viewpoint', 'A garden viewpoint known for its sweeping valley views.', 12.421, 75.738),
+('route-9', 'Coffee Plantations', 'Plantation', 'Discover Coorg''s coffee-growing landscapes and plantation culture.', 12.38, 75.75),
+
+('route-10', 'Ganpatipule Beach', 'Beach', 'A coastal stop known for its sandy beach and nearby temple.', 17.1448, 73.2666),
+('route-10', 'Sindhudurg Fort', 'Historic fort', 'A historic sea fort located off the Malvan coast.', 16.041, 73.463),
+('route-10', 'Tarkarli Beach', 'Beach', 'A popular coastal destination with clear waters and sandy shores.', 16.015, 73.513),
+
+('route-11', 'Nandi Hills Viewpoint', 'Viewpoint', 'Enjoy panoramic views from the hilltop on clear mornings.', 13.3702, 77.6835),
+('route-11', 'Tipu''s Drop', 'Historic viewpoint', 'A well-known historic cliffside viewpoint within the Nandi Hills area.', 13.3705, 77.682),
+('route-11', 'Bhoga Nandeeshwara Temple', 'Temple', 'A historic temple complex at the foothills of Nandi Hills.', 13.4056, 77.6833),
+
+('route-12', 'Chamba', 'Heritage town', 'A historic Himalayan town and a common starting point for regional journeys.', 32.5534, 76.1258),
+('route-12', 'Sach Pass', 'Mountain pass', 'A remote high mountain pass known for challenging roads and rugged scenery.', 33.03, 76.37),
+('route-12', 'Pangi Valley', 'Valley', 'A remote Himalayan valley with dramatic landscapes and traditional villages.', 32.75, 76.45);
+
+USE gear_and_ghats;
+
+-- 1. Aarav Sharma
+INSERT INTO users (name, email, password_hash, role, is_active, level, exp_points)
+VALUES ('Aarav Sharma', 'aarav.sharma@gearghats.com', 'wnij678', 'RIDERS', TRUE, 4, 850);
+INSERT INTO riders (user_id, license_no) VALUES (LAST_INSERT_ID(), 'DL-01-2023-4412');
+
+-- 2. Rohan Verma
+INSERT INTO users (name, email, password_hash, role, is_active, level, exp_points)
+VALUES ('Rohan Verma', 'rohan.verma@gearghats.com', 'wnij678', 'RIDERS', TRUE, 3, 620);
+INSERT INTO riders (user_id, license_no) VALUES (LAST_INSERT_ID(), 'HR-26-2022-8891');
+
+-- 3. Kabir Malhotra
+INSERT INTO users (name, email, password_hash, role, is_active, level, exp_points)
+VALUES ('Kabir Malhotra', 'kabir.malhotra@gearghats.com', 'wnij678', 'RIDERS', TRUE, 6, 1450);
+INSERT INTO riders (user_id, license_no) VALUES (LAST_INSERT_ID(), 'PB-10-2021-3305');
+
+-- 4. Vikram Singh
+INSERT INTO users (name, email, password_hash, role, is_active, level, exp_points)
+VALUES ('Vikram Singh', 'vikram.singh@gearghats.com', 'wnij678', 'RIDERS', TRUE, 5, 1120);
+INSERT INTO riders (user_id, license_no) VALUES (LAST_INSERT_ID(), 'RJ-14-2020-7741');
+
+-- 5. Aditya Nair
+INSERT INTO users (name, email, password_hash, role, is_active, level, exp_points)
+VALUES ('Aditya Nair', 'aditya.nair@gearghats.com', 'wnij678', 'RIDERS', TRUE, 2, 340);
+INSERT INTO riders (user_id, license_no) VALUES (LAST_INSERT_ID(), 'KL-07-2024-5120');
+
+-- 6. Siddharth Joshi
+INSERT INTO users (name, email, password_hash, role, is_active, level, exp_points)
+VALUES ('Siddharth Joshi', 'siddharth.joshi@gearghats.com', 'wnij678', 'RIDERS', TRUE, 7, 1980);
+INSERT INTO riders (user_id, license_no) VALUES (LAST_INSERT_ID(), 'MH-12-2019-9043');
+
+-- 7. Arjun Mehta
+INSERT INTO users (name, email, password_hash, role, is_active, level, exp_points)
+VALUES ('Arjun Mehta', 'arjun.mehta@gearghats.com', 'wnij678', 'RIDERS', TRUE, 4, 910);
+INSERT INTO riders (user_id, license_no) VALUES (LAST_INSERT_ID(), 'GJ-01-2022-6618');
+
+-- 8. Devansh Kapoor
+INSERT INTO users (name, email, password_hash, role, is_active, level, exp_points)
+VALUES ('Devansh Kapoor', 'devansh.kapoor@gearghats.com', 'wnij678', 'RIDERS', TRUE, 1, 120);
+INSERT INTO riders (user_id, license_no) VALUES (LAST_INSERT_ID(), 'CH-01-2025-2190');
+
+-- 9. Pranav Kulkarni
+INSERT INTO users (name, email, password_hash, role, is_active, level, exp_points)
+VALUES ('Pranav Kulkarni', 'pranav.kulkarni@gearghats.com', 'wnij678', 'RIDERS', TRUE, 5, 1280);
+INSERT INTO riders (user_id, license_no) VALUES (LAST_INSERT_ID(), 'MH-02-2021-5572');
+
+-- 10. Nikhil Reddy
+INSERT INTO users (name, email, password_hash, role, is_active, level, exp_points)
+VALUES ('Nikhil Reddy', 'nikhil.reddy@gearghats.com', 'wnij678', 'RIDERS', TRUE, 3, 540);
+INSERT INTO riders (user_id, license_no) VALUES (LAST_INSERT_ID(), 'TS-09-2023-8324');
+
+
+-- Verify all riders were inserted cleanly
+SELECT r.rider_id, u.name, u.email, u.level, u.exp_points, r.license_no
+FROM users u
+INNER JOIN riders r ON u.user_id = r.user_id;
+USE gear_and_ghats;
+
+-- Ensure admins and creators tables exist
+CREATE TABLE IF NOT EXISTS admins (
+    admin_id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT NOT NULL,
+    FOREIGN KEY (user_id) REFERENCES users(user_id) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS creators (
+    creator_id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT NOT NULL,
+    expertise VARCHAR(100),
+    years_experience INT,
+    creator_status VARCHAR(20) DEFAULT 'APPLIED',
+    FOREIGN KEY (user_id) REFERENCES users(user_id) ON DELETE CASCADE
+);
+
+-- 1. Admin: Rajesh Khanna
+INSERT INTO users (name, email, password_hash, role, is_active, level, exp_points)
+VALUES ('Rajesh Khanna', 'rajesh.admin@gearghats.com', 'wnij678', 'ADMINS', TRUE, 10, 5000);
+INSERT INTO admins (user_id) VALUES (LAST_INSERT_ID());
+
+-- 2. Admin: Priya Menon
+INSERT INTO users (name, email, password_hash, role, is_active, level, exp_points)
+VALUES ('Priya Menon', 'priya.admin@gearghats.com', 'wnij678', 'ADMINS', TRUE, 10, 4800);
+INSERT INTO admins (user_id) VALUES (LAST_INSERT_ID());
+
+-- 3. Creator: Vivek Nair
+INSERT INTO users (name, email, password_hash, role, is_active, level, exp_points)
+VALUES ('Vivek Nair', 'vivek.creator@gearghats.com', 'wnij678', 'CREATORS', TRUE, 8, 2400);
+INSERT INTO creators (user_id, expertise, years_experience, creator_status)
+VALUES (LAST_INSERT_ID(), 'Himalayan Off-Roading', 5, 'APPROVED');
+
+-- 4. Creator: Sneha Kulkarni
+INSERT INTO users (name, email, password_hash, role, is_active, level, exp_points)
+VALUES ('Sneha Kulkarni', 'sneha.creator@gearghats.com', 'wnij678', 'CREATORS', TRUE, 7, 1950);
+INSERT INTO creators (user_id, expertise, years_experience, creator_status)
+VALUES (LAST_INSERT_ID(), 'Western Ghats Touring', 4, 'APPROVED');
+
+-- 5. Creator: Arjun Gill
+INSERT INTO users (name, email, password_hash, role, is_active, level, exp_points)
+VALUES ('Arjun Gill', 'arjun.creator@gearghats.com', 'wnij678', 'CREATORS', TRUE, 6, 1600);
+INSERT INTO creators (user_id, expertise, years_experience, creator_status)
+VALUES (LAST_INSERT_ID(), 'Desert & Coastal Rides', 6, 'APPLIED');
