@@ -1,10 +1,11 @@
 package ggbackend.model;
 
 public class Blog {
-    private int blogId; //[cite: 1]
-    private String title; //[cite: 1]
-    private String markdownContent; //[cite: 1]
-    private int views; //[cite: 1]
+
+    private int blogId;
+    private String title;
+    private String markdownContent;
+    private int views;
 
     public Blog() {}
 
@@ -16,12 +17,35 @@ public class Blog {
     }
 
     // Getters and Setters
-    public int getBlogId() { return blogId; }
-    public void setBlogId(int blogId) { this.blogId = blogId; }
-    public String getTitle() { return title; }
-    public void setTitle(String title) { this.title = title; }
-    public String getMarkdownContent() { return markdownContent; }
-    public void setMarkdownContent(String markdownContent) { this.markdownContent = markdownContent; }
-    public int getViews() { return views; }
-    public void setViews(int views) { this.views = views; }
+    public int getBlogId() {
+        return blogId;
+    }
+
+    public void setBlogId(int blogId) {
+        this.blogId = blogId;
+    }
+
+    public String getTitle() {
+        return title;
+    }
+
+    public void setTitle(String title) {
+        this.title = title;
+    }
+
+    public String getMarkdownContent() {
+        return markdownContent;
+    }
+
+    public void setMarkdownContent(String markdownContent) {
+        this.markdownContent = markdownContent;
+    }
+
+    public int getViews() {
+        return views;
+    }
+
+    public void setViews(int views) {
+        this.views = views;
+    }
 }

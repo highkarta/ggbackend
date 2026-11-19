@@ -1,20 +1,31 @@
 package ggbackend.model;
-import java.util.List;
+
 import java.util.ArrayList;
+import java.util.List;
 
 public class Route {
-    private int routeId; //[cite: 1]
-    private String title; //[cite: 1]
-    private double distance; //[cite: 1]
-    private double elevationGain; //[cite: 1]
-    private String estTime; //[cite: 1]
-    private String terrain; //[cite: 1]
-    private double rating; //[cite: 1]
-    private String bestSeason; //[cite: 1]
+
+    private int routeId;
+    private String title;
+    private double distance;
+    private double elevationGain;
+    private String estTime;
+    private String terrain;
+    private double rating;
+    private String bestSeason;
 
     public Route() {}
 
-    public Route(int routeId, String title, double distance, double elevationGain, String estTime, String terrain, double rating, String bestSeason) {
+    public Route(
+        int routeId,
+        String title,
+        double distance,
+        double elevationGain,
+        String estTime,
+        String terrain,
+        double rating,
+        String bestSeason
+    ) {
         this.routeId = routeId;
         this.title = title;
         this.distance = distance;
@@ -26,28 +37,75 @@ public class Route {
     }
 
     public String getDetails() {
-        return "Route Details"; //[cite: 1]
+        return "Route Details";
     }
 
     public List<Checklist> getChecklist() {
-        return new ArrayList<>(); //[cite: 1]
+        return new ArrayList<>();
     }
 
     // Getters and Setters
-    public int getRouteId() { return routeId; }
-    public void setRouteId(int routeId) { this.routeId = routeId; }
-    public String getTitle() { return title; }
-    public void setTitle(String title) { this.title = title; }
-    public double getDistance() { return distance; }
-    public void setDistance(double distance) { this.distance = distance; }
-    public double getElevationGain() { return elevationGain; }
-    public void setElevationGain(double elevationGain) { this.elevationGain = elevationGain; }
-    public String getEstTime() { return estTime; }
-    public void setEstTime(String estTime) { this.estTime = estTime; }
-    public String getTerrain() { return terrain; }
-    public void setTerrain(String terrain) { this.terrain = terrain; }
-    public double getRating() { return rating; }
-    public void setRating(double rating) { this.rating = rating; }
-    public String getBestSeason() { return bestSeason; }
-    public void setBestSeason(String bestSeason) { this.bestSeason = bestSeason; }
+    public int getRouteId() {
+        return routeId;
+    }
+
+    public void setRouteId(int routeId) {
+        this.routeId = routeId;
+    }
+
+    public String getTitle() {
+        return title;
+    }
+
+    public void setTitle(String title) {
+        this.title = title;
+    }
+
+    public double getDistance() {
+        return distance;
+    }
+
+    public void setDistance(double distance) {
+        this.distance = distance;
+    }
+
+    public double getElevationGain() {
+        return elevationGain;
+    }
+
+    public void setElevationGain(double elevationGain) {
+        this.elevationGain = elevationGain;
+    }
+
+    public String getEstTime() {
+        return estTime;
+    }
+
+    public void setEstTime(String estTime) {
+        this.estTime = estTime;
+    }
+
+    public String getTerrain() {
+        return terrain;
+    }
+
+    public void setTerrain(String terrain) {
+        this.terrain = terrain;
+    }
+
+    public double getRating() {
+        return rating;
+    }
+
+    public void setRating(double rating) {
+        this.rating = rating;
+    }
+
+    public String getBestSeason() {
+        return bestSeason;
+    }
+
+    public void setBestSeason(String bestSeason) {
+        this.bestSeason = bestSeason;
+    }
 }
