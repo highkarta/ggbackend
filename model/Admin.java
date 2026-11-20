@@ -7,11 +7,13 @@ import ggbackend.dao.impl.CustomBikeDAOImpl;
 import ggbackend.dao.impl.RiderDAOImpl;
 import ggbackend.dao.impl.RouteDAOImpl;
 import ggbackend.util.DBConnection;
+
+import ggbackend.enums.ApplicationStatus;
+import ggbackend.enums.UserRole;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
-
 
 public class Admin extends User {
     private int adminId;
@@ -30,7 +32,10 @@ public class Admin extends User {
         ApplicationStatus newStatus = approve ? ApplicationStatus.APPROVED : ApplicationStatus.REJECTED;
         creator.setCreatorStatus(newStatus);
         System.out.println("[Admin #" + adminId + "] Creator " + creator.getName() + " status updated to: " + newStatus);
+    }
+
     public void reviewAccessRequests() {
+        System.out.println("[Admin #" + adminId + "] Checking pending creator access requests...");
     }
 
     // Approve a community post
@@ -45,6 +50,7 @@ public class Admin extends User {
     }
 
     public void configureMerchStore() {
+        configureMerchStore(true);
     }
 
     // Pull live system analytics directly from MySQL
@@ -59,8 +65,6 @@ public class Admin extends User {
         System.out.println("Total Bikes  : " + bikeDAO.getAllBikes().size());
     }
 
-    public int getAdminId() { return adminId; }
-    public void setAdminId(int adminId) { this.adminId = adminId; }
     // Fetch an Admin from MySQL by email using a JOIN on users and admins
     public static Admin getAdminByEmail(String email) {
         String sql = "SELECT u.user_id, u.name, u.email, u.password_hash, u.role, u.is_active, u.level, u.exp_points, " +
@@ -93,4 +97,7 @@ public class Admin extends User {
         }
         return null;
     }
+
+    public int getAdminId() { return adminId; }
+    public void setAdminId(int adminId) { this.adminId = adminId; }
 }
