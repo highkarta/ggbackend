@@ -1,5 +1,12 @@
 package ggbackend.dao;
 
+import ggbackend.model.Rider;
+import java.util.List;
+
 public interface RiderDAO {
-    // Add CRUD method signatures here
+    void addRider(Rider rider);
+    Rider getRiderById(int riderId);
+    List<Rider> getAllRiders();
+    boolean updateLicense(int riderId, String newLicenseNo);
+    boolean deleteRider(int userId);
 }

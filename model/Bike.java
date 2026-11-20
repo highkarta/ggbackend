@@ -6,6 +6,7 @@ public class Bike {
     private String brand;
     private String model;
     private int displacement;
+    private String customDetails;
     private String CustomDetails;
 
     public Bike() {}
@@ -21,13 +22,19 @@ public class Bike {
         this.brand = brand;
         this.model = model;
         this.displacement = displacement;
-        this.CustomDetails = customDetails;
+        this.customDetails = customDetails;
     }
 
     public String getSpecSheet() {
-        return "Specification Sheet"; //[cite: 1]
+        return brand + " " + model + " (" + displacement + "cc) | Mods: " + customDetails;
     }
 
+    public int getBikeId() { return bikeId; }
+    public String getBrand() { return brand; }
+    public String getModel() { return model; }
+    public int getDisplacement() { return displacement; }
+    public String getCustomDetails() { return customDetails; }
+}
     // Getters and Setters
     public int getBikeId() {
         return bikeId;
