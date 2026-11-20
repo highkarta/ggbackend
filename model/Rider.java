@@ -17,7 +17,6 @@ public class Rider extends User {
         String name,
         String email,
         String passwordHash,
-        UserRole role,
         boolean isActive,
         int level,
         int expPoints,
@@ -29,7 +28,7 @@ public class Rider extends User {
             name,
             email,
             passwordHash,
-            role,
+            UserRole.RIDERS,
             isActive,
             level,
             expPoints
