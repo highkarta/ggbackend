@@ -1,1 +1,5 @@
 resources/db.properties
+*.class
+bin/
+.classpath
+.project

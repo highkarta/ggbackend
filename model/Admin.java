@@ -30,6 +30,7 @@ public class Admin extends User {
         ApplicationStatus newStatus = approve ? ApplicationStatus.APPROVED : ApplicationStatus.REJECTED;
         creator.setCreatorStatus(newStatus);
         System.out.println("[Admin #" + adminId + "] Creator " + creator.getName() + " status updated to: " + newStatus);
+    public void reviewAccessRequests() {
     }
 
     // Approve a community post
@@ -41,6 +42,9 @@ public class Admin extends User {
     // Configure merch store status
     public void configureMerchStore(boolean isLive) {
         System.out.println("[Admin #" + adminId + "] Merch Store is now " + (isLive ? "OPEN" : "CLOSED"));
+    }
+
+    public void configureMerchStore() {
     }
 
     // Pull live system analytics directly from MySQL

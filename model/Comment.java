@@ -1,10 +1,12 @@
 package ggbackend.model;
+
 import java.util.Date;
 
 public class Comment {
-    private int commentId; //[cite: 1]
-    private String text; //[cite: 1]
-    private Date timestamp; //[cite: 1]
+
+    private int commentId;
+    private String text;
+    private Date timestamp;
 
     public Comment() {}
 
@@ -15,10 +17,27 @@ public class Comment {
     }
 
     // Getters and Setters
-    public int getCommentId() { return commentId; }
-    public void setCommentId(int commentId) { this.commentId = commentId; }
-    public String getText() { return text; }
-    public void setText(String text) { this.text = text; }
-    public Date getTimestamp() { return timestamp; }
-    public void setTimestamp(Date timestamp) { this.timestamp = timestamp; }
+    public int getCommentId() {
+        return commentId;
+    }
+
+    public void setCommentId(int commentId) {
+        this.commentId = commentId;
+    }
+
+    public String getText() {
+        return text;
+    }
+
+    public void setText(String text) {
+        this.text = text;
+    }
+
+    public Date getTimestamp() {
+        return timestamp;
+    }
+
+    public void setTimestamp(Date timestamp) {
+        this.timestamp = timestamp;
+    }
 }
