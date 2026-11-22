@@ -9,6 +9,8 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
+import ggbackend.util.ConcurrencyManager;
+import java.util.concurrent.CompletableFuture;
 
 public class MapIntegrationService {
 
@@ -78,5 +80,14 @@ public class MapIntegrationService {
                  + Math.cos(Math.toRadians(lat1)) * Math.cos(Math.toRadians(lat2))
                  * Math.sin(dLon / 2) * Math.sin(dLon / 2);
         return EARTH_RADIUS_KM * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    }
+    public CompletableFuture<String> exportRouteToGPXAsync(String routeId, String routeTitle) {
+        return CompletableFuture.supplyAsync(() -> {
+            String threadName = Thread.currentThread().getName();
+            System.out.println("[" + threadName + "] Exporting GPX XML for " + routeTitle + "...");
+            String filePath = exportRouteToGPX(routeId, routeTitle);
+            System.out.println("[" + threadName + "] GPX export complete: " + filePath);
+            return filePath;
+        }, ConcurrencyManager.getExecutor());
     }
 }

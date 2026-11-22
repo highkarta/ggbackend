@@ -5,6 +5,8 @@ import ggbackend.model.Authenticatable;
 import ggbackend.util.DBConnection;
 import ggbackend.util.OTPUtility;
 import ggbackend.util.PasswordUtil;
+import ggbackend.util.ConcurrencyManager;
+import java.util.concurrent.CompletableFuture;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -78,5 +80,25 @@ public class AuthService implements Authenticatable {
 
     public String getCurrentUserEmail() {
         return currentUserEmail;
+    }
+    public CompletableFuture<Void> sendOTPAsync(String email) {
+        return CompletableFuture.runAsync(() -> {
+            String threadName = Thread.currentThread().getName();
+            System.out.println("[" + threadName + "] Dispatching async OTP to " + email + "...");
+            sendOTP(email);
+            System.out.println("[" + threadName + "] OTP delivered to " + email);
+        }, ConcurrencyManager.getExecutor());
+    }
+
+    public CompletableFuture<Void> sendRideAlertAsync(String email, String message) {
+        return CompletableFuture.runAsync(() -> {
+            String threadName = Thread.currentThread().getName();
+            try {
+                Thread.sleep(400);
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+            }
+            System.out.println("[" + threadName + "] Alert sent to " + email + ": " + message);
+        }, ConcurrencyManager.getExecutor());
     }
 }

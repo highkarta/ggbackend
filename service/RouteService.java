@@ -3,11 +3,11 @@ package ggbackend.service;
 import ggbackend.dao.RouteDAO;
 import ggbackend.dao.impl.RouteDAOImpl;
 import ggbackend.model.Route;
-
 import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
+
 
 public class RouteService {
     private final RouteDAO routeDAO = new RouteDAOImpl();
@@ -31,5 +31,18 @@ public class RouteService {
         return routeDAO.getAllRoutes().stream()
                 .filter(r -> r.getTerrain() != null && r.getTerrain().equalsIgnoreCase(terrain))
                 .collect(Collectors.toList());
+    }
+    public List<Route> getTopRatedRoutesParallel(double minRating) {
+        return routeDAO.getAllRoutes()
+                .parallelStream()
+                .filter(r -> r.getRating() >= minRating)
+                .sorted(Comparator.comparingDouble(Route::getRating).reversed())
+                .collect(Collectors.toList());
+    }
+
+    public Map<String, List<Route>> groupRoutesByDifficultyParallel() {
+        return routeDAO.getAllRoutes()
+                .parallelStream()
+                .collect(Collectors.groupingByConcurrent(Route::getDifficulty));
     }
 }
