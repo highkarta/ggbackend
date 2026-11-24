@@ -66,7 +66,7 @@ USE gear_and_ghats;
 
 DROP TABLE IF EXISTS route_waypoints;
 
-CREATE TABLE route_waypoints (
+CREATE TABLE IF NOT EXISTS route_waypoints (
     waypoint_id INT AUTO_INCREMENT PRIMARY KEY,
     route_id VARCHAR(50) NOT NULL,
     name VARCHAR(100) NOT NULL,
