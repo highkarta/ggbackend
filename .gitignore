@@ -3,3 +3,6 @@ resources/db.properties
 bin/
 .classpath
 .project
+.idea/
+classes/
+ggbackend.iml
