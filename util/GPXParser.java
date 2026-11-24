@@ -11,7 +11,6 @@ import java.util.List;
 
 public class GPXParser {
 
-    // Export waypoints {name, type, lat, lon} to a standard .gpx XML file
     public static String exportToGPX(String routeId, String routeTitle, List<String[]> waypoints, String outputDir) {
         File dir = new File(outputDir);
         if (!dir.exists()) {
@@ -41,7 +40,6 @@ public class GPXParser {
         }
     }
 
-    // Read waypoint names and coordinates back from a .gpx file
     public static List<String> parseWaypoints(String filePath) {
         List<String> result = new ArrayList<>();
         try (BufferedReader reader = new BufferedReader(new FileReader(filePath))) {
