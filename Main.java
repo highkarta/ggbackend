@@ -57,7 +57,6 @@ public class Main {
                 case 11 -> runSafetyChecklist();
                 case 12 -> runCreatorAdminWorkflow();
                 case 13 -> showSystemAnalytics();
-                case 14 -> runConcurrencyDemo();
                 case 0 -> {
                     running = false;
                     ConcurrencyManager.shutdown();
@@ -87,7 +86,6 @@ public class Main {
         System.out.println(" [CREATOR, ADMIN & CONCURRENCY]");
         System.out.println(" 12. Creator & Admin Moderation Workflow");
         System.out.println(" 13. Live MySQL System Analytics");
-        System.out.println(" 14. Multithreading & Concurrency Live Demo");
         System.out.println("  0. Exit");
         System.out.println("----------------------------------------------------------");
     }
@@ -311,37 +309,7 @@ public class Main {
         admin.viewSystemAnalytics();
     }
 
-    private static void runConcurrencyDemo() {
-        System.out.println(">>> MULTITHREADING & CONCURRENCY DEMO (ExecutorService + Parallel Streams)");
-        long startTime = System.currentTimeMillis();
-
-        CompletableFuture<Void> otpTask = authService.sendOTPAsync("arjun.rider@gmail.com");
-        CompletableFuture<Void> alertTask = authService.sendRideAlertAsync("arjun.rider@gmail.com", "Weather clear on Leh-Manali Highway.");
-
-        CompletableFuture<List<Route>> parallelRoutesTask = CompletableFuture.supplyAsync(() -> {
-            String threadName = Thread.currentThread().getName();
-            System.out.println("[" + threadName + "] Running parallel route filtering & grouping...");
-            List<Route> topRoutes = routeService.getTopRatedRoutesParallel(4.7);
-            routeService.groupRoutesByDifficultyParallel();
-            System.out.println("[" + threadName + "] Parallel route processing finished (" + topRoutes.size() + " top routes).");
-            return topRoutes;
-        }, ConcurrencyManager.getExecutor());
-
-        CompletableFuture<List<Rider>> asyncRidersTask = CompletableFuture.supplyAsync(() -> {
-            String threadName = Thread.currentThread().getName();
-            System.out.println("[" + threadName + "] Fetching riders asynchronously from MySQL...");
-            List<Rider> riders = riderDAO.getAllRiders();
-            System.out.println("[" + threadName + "] Loaded " + riders.size() + " riders.");
-            return riders;
-        }, ConcurrencyManager.getExecutor());
-
-        CompletableFuture.allOf(otpTask, alertTask, parallelRoutesTask, asyncRidersTask).join();
-
-        long elapsed = System.currentTimeMillis() - startTime;
-        System.out.println("All concurrent tasks finished in " + elapsed + " ms.");
-    }
-
-    private static String readLine(String prompt) {
+   private static String readLine(String prompt) {
         System.out.print(prompt);
         return scanner.nextLine().trim();
     }
