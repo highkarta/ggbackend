@@ -28,7 +28,7 @@ public abstract class User {
 
     public User(int userId, String name, String email, String passwordHash,
                 boolean isActive, int level, int expPoints) {
-        this(userId, name, email, passwordHash, UserRole.RIDERS, isActive, level, expPoints);
+        this(userId, name, email, passwordHash, UserRole.RIDER, isActive, level, expPoints);
     }
 
     public String getProfile() {

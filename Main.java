@@ -76,7 +76,7 @@ public class Main {
         System.out.println("  2. Show All Riders (with License Numbers)");
         System.out.println("  3. Add New Rider");
         System.out.println("  4. Update Rider License");
-        System.out.println("  5. Delete Rider by User ID");
+        System.out.println("  5. Delete Rider by Rider ID");
         System.out.println("  6. Login & Async OTP Verification");
         System.out.println(" [ROUTES, GARAGE & SAFETY]");
         System.out.println("  7. Show All Routes");
@@ -102,18 +102,38 @@ public class Main {
             System.out.printf("%-5s | %-20s | %-30s | %-9s | %-5s | %-6s%n",
                     "ID", "Name", "Email", "Role", "Lvl", "EXP");
             System.out.println("-----------------------------------------------------------------------------------------");
-            int count = 0;
+
+            int totalUsers = 0;
+            int riderCount = 0;
+            int creatorCount = 0;
+            int adminCount = 0;
+
             while (rs.next()) {
-                count++;
+                totalUsers++;
+                String role = rs.getString("role");
+
+                if ("RIDER".equalsIgnoreCase(role)) {
+                    riderCount++;
+                } else if ("CREATOR".equalsIgnoreCase(role)) {
+                    creatorCount++;
+                } else if ("ADMIN".equalsIgnoreCase(role)) {
+                    adminCount++;
+                }
+
                 System.out.printf("%-5d | %-20s | %-30s | %-9s | %-5d | %-6d%n",
                         rs.getInt("user_id"),
                         rs.getString("name"),
                         rs.getString("email"),
-                        rs.getString("role"),
+                        role,
                         rs.getInt("level"),
                         rs.getInt("exp_points"));
             }
-            System.out.println("Total Users: " + count);
+
+            System.out.println("-----------------------------------------------------------------------------------------");
+            System.out.println("Total Users : " + totalUsers);
+            System.out.printf("  -> Riders   : %d%n", riderCount);
+            System.out.printf("  -> Creators : %d%n", creatorCount);
+            System.out.printf("  -> Admins   : %d%n", adminCount);
         } catch (SQLException e) {
             System.out.println("Database error: " + e.getMessage());
         }
@@ -134,7 +154,7 @@ public class Main {
     private static void addNewRider() {
         System.out.println(">>> ADD NEW RIDER");
         String name = readLine("Full Name        : ");
-        String email = readLine("Email            : ");
+        String email = readLine("Email (e.g. name@gmail.com): ");
         String rawPass = readLine("Password         : ");
         String licenseNo = readLine("License Number   : ");
 
@@ -157,10 +177,10 @@ public class Main {
 
     private static void deleteRider() {
         System.out.println(">>> DELETE RIDER");
-        int userId = readInt("Enter User ID to delete: ");
+        int riderId = readInt("Enter Rider ID to delete: ");
 
-        boolean deleted = riderDAO.deleteRider(userId);
-        System.out.println(deleted ? "Rider deleted successfully (cascaded)." : "No rider found with that User ID.");
+        boolean deleted = riderDAO.deleteRider(riderId);
+        System.out.println(deleted ? "Rider deleted successfully." : "No rider found with that Rider ID.");
     }
 
     private static void loginUser() {
@@ -249,11 +269,11 @@ public class Main {
 
     private static void runCreatorAdminWorkflow() {
         System.out.println(">>> CREATOR & ADMIN MODERATION WORKFLOW");
-        String creatorEmail = readLine("Creator Email (Enter for vivek.creator@gearghats.com): ");
-        if (creatorEmail.isEmpty()) creatorEmail = "vivek.creator@gearghats.com";
+        String creatorEmail = readLine("Creator Email (Enter for vivek.creator@gmail.com): ");
+        if (creatorEmail.isEmpty()) creatorEmail = "vivek.creator@gmail.com";
 
-        String adminEmail = readLine("Admin Email   (Enter for rajesh.admin@gearghats.com) : ");
-        if (adminEmail.isEmpty()) adminEmail = "rajesh.admin@gearghats.com";
+        String adminEmail = readLine("Admin Email   (Enter for rajesh.admin@gmail.com) : ");
+        if (adminEmail.isEmpty()) adminEmail = "rajesh.admin@gmail.com";
 
         Creator creator = Creator.getCreatorByEmail(creatorEmail);
         Admin admin = Admin.getAdminByEmail(adminEmail);
@@ -284,7 +304,7 @@ public class Main {
     }
 
     private static void showSystemAnalytics() {
-        Admin admin = Admin.getAdminByEmail("rajesh.admin@gearghats.com");
+        Admin admin = Admin.getAdminByEmail("rajesh.admin@gmail.com");
         if (admin == null) {
             admin = new Admin();
         }
@@ -295,8 +315,8 @@ public class Main {
         System.out.println(">>> MULTITHREADING & CONCURRENCY DEMO (ExecutorService + Parallel Streams)");
         long startTime = System.currentTimeMillis();
 
-        CompletableFuture<Void> otpTask = authService.sendOTPAsync("arjun.rider@gearghats.com");
-        CompletableFuture<Void> alertTask = authService.sendRideAlertAsync("arjun.rider@gearghats.com", "Weather clear on Leh-Manali Highway.");
+        CompletableFuture<Void> otpTask = authService.sendOTPAsync("arjun.rider@gmail.com");
+        CompletableFuture<Void> alertTask = authService.sendRideAlertAsync("arjun.rider@gmail.com", "Weather clear on Leh-Manali Highway.");
 
         CompletableFuture<List<Route>> parallelRoutesTask = CompletableFuture.supplyAsync(() -> {
             String threadName = Thread.currentThread().getName();

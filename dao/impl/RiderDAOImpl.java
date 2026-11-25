@@ -17,16 +17,15 @@ public class RiderDAOImpl implements RiderDAO {
     @Override
     public void addRider(Rider rider) {
         String userSql = "INSERT INTO users (name, email, password_hash, role, is_active, level, exp_points) " +
-                         "VALUES (?, ?, ?, 'RIDERS', ?, ?, ?)";
+                         "VALUES (?, ?, ?, 'RIDER', ?, ?, ?)";
         String riderSql = "INSERT INTO riders (user_id, license_no) VALUES (?, ?)";
 
         try (Connection conn = DBConnection.getConnection()) {
-            conn.setAutoCommit(false); // Start transaction
+            conn.setAutoCommit(false);
 
             try (PreparedStatement userStmt = conn.prepareStatement(userSql, Statement.RETURN_GENERATED_KEYS);
                  PreparedStatement riderStmt = conn.prepareStatement(riderSql)) {
 
-                // 1. Insert into users table
                 userStmt.setString(1, rider.getName());
                 userStmt.setString(2, rider.getEmail());
                 userStmt.setString(3, rider.getPasswordHash());
@@ -35,12 +34,10 @@ public class RiderDAOImpl implements RiderDAO {
                 userStmt.setInt(6, rider.getExpPoints());
                 userStmt.executeUpdate();
 
-                // 2. Get the auto-generated user_id
                 try (ResultSet generatedKeys = userStmt.getGeneratedKeys()) {
                     if (generatedKeys.next()) {
                         int userId = generatedKeys.getInt(1);
 
-                        // 3. Insert into riders table
                         riderStmt.setInt(1, userId);
                         riderStmt.setString(2, rider.getLicenseNo());
                         riderStmt.executeUpdate();
@@ -49,10 +46,10 @@ public class RiderDAOImpl implements RiderDAO {
                     }
                 }
 
-                conn.commit(); // Commit both inserts together
+                conn.commit();
                 System.out.println("Rider saved: " + rider.getName());
             } catch (SQLException e) {
-                conn.rollback(); // Undo if either insert fails
+                conn.rollback();
                 e.printStackTrace();
             }
         } catch (SQLException e) {
@@ -119,15 +116,41 @@ public class RiderDAOImpl implements RiderDAO {
     }
 
     @Override
-    public boolean deleteRider(int userId) {
-        // ON DELETE CASCADE in schema automatically deletes the matching row in riders
-        String sql = "DELETE FROM users WHERE user_id = ? AND role = 'RIDERS'";
+    public boolean deleteRider(int riderId) {
+        String findUserSql = "SELECT user_id FROM riders WHERE rider_id = ?";
+        String deleteRiderSql = "DELETE FROM riders WHERE rider_id = ?";
+        String deleteUserSql = "DELETE FROM users WHERE user_id = ? AND role = 'RIDER'";
 
-        try (Connection conn = DBConnection.getConnection();
-             PreparedStatement pstmt = conn.prepareStatement(sql)) {
+        try (Connection conn = DBConnection.getConnection()) {
+            conn.setAutoCommit(false);
 
-            pstmt.setInt(1, userId);
-            return pstmt.executeUpdate() > 0;
+            try (PreparedStatement findStmt = conn.prepareStatement(findUserSql);
+                 PreparedStatement deleteRiderStmt = conn.prepareStatement(deleteRiderSql);
+                 PreparedStatement deleteUserStmt = conn.prepareStatement(deleteUserSql)) {
+
+                findStmt.setInt(1, riderId);
+                int userId = -1;
+                try (ResultSet rs = findStmt.executeQuery()) {
+                    if (rs.next()) {
+                        userId = rs.getInt("user_id");
+                    } else {
+                        conn.rollback();
+                        return false;
+                    }
+                }
+
+                deleteRiderStmt.setInt(1, riderId);
+                deleteRiderStmt.executeUpdate();
+
+                deleteUserStmt.setInt(1, userId);
+                int rowsAffected = deleteUserStmt.executeUpdate();
+
+                conn.commit();
+                return rowsAffected > 0;
+            } catch (SQLException e) {
+                conn.rollback();
+                e.printStackTrace();
+            }
         } catch (SQLException e) {
             e.printStackTrace();
         }

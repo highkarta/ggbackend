@@ -28,7 +28,7 @@ public class Rider extends User {
             name,
             email,
             passwordHash,
-            UserRole.RIDERS,
+            UserRole.RIDER,
             isActive,
             level,
             expPoints
@@ -36,7 +36,6 @@ public class Rider extends User {
         this.riderId = riderId;
         this.licenseNo = licenseNo;
     }
-
    
     public List<Route> searchRoutes(String query) {
         return new ArrayList<>();

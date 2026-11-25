@@ -66,7 +66,7 @@ USE gear_and_ghats;
 
 DROP TABLE IF EXISTS route_waypoints;
 
-CREATE TABLE IF NOT EXISTS route_waypoints (
+CREATE TABLE route_waypoints (
     waypoint_id INT AUTO_INCREMENT PRIMARY KEY,
     route_id VARCHAR(50) NOT NULL,
     name VARCHAR(100) NOT NULL,
@@ -228,3 +228,21 @@ INSERT INTO users (name, email, password_hash, role, is_active, level, exp_point
 VALUES ('Arjun Gill', 'arjun.creator@gearghats.com', 'wnij678', 'CREATORS', TRUE, 6, 1600);
 INSERT INTO creators (user_id, expertise, years_experience, creator_status)
 VALUES (LAST_INSERT_ID(), 'Desert & Coastal Rides', 6, 'APPLIED');
+
+ALTER TABLE users
+MODIFY COLUMN role ENUM('RIDERS', 'CREATORS', 'ADMINS', 'RIDER', 'CREATOR', 'ADMIN') NOT NULL;
+SET SQL_SAFE_UPDATES = 0;
+UPDATE users SET role = 'RIDER'   WHERE role = 'RIDERS';
+UPDATE users SET role = 'CREATOR' WHERE role = 'CREATORS';
+UPDATE users SET role = 'ADMIN'   WHERE role = 'ADMINS';
+
+ALTER TABLE users
+MODIFY COLUMN role ENUM('RIDER', 'CREATOR', 'ADMIN') NOT NULL;
+
+UPDATE users
+SET email = REPLACE(email, '@gearghats.com', '@gmail.com')
+WHERE email LIKE '%@gearghats.com';
+
+SET SQL_SAFE_UPDATES = 1;
+
+SELECT user_id, name, email, role FROM users ORDER BY user_id;

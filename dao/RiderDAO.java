@@ -8,5 +8,5 @@ public interface RiderDAO {
     Rider getRiderById(int riderId);
     List<Rider> getAllRiders();
     boolean updateLicense(int riderId, String newLicenseNo);
-    boolean deleteRider(int userId);
+    boolean deleteRider(int riderId);
 }
