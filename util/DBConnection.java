@@ -13,7 +13,7 @@ public class DBConnection {
         Properties props = new Properties();
         
         // 1. Read the credentials from db.properties
-        try (FileInputStream fis = new FileInputStream("ggbackend/resources/db.properties")) {
+        try (FileInputStream fis = new FileInputStream("resources/db.properties")) {
             props.load(fis);
         } catch (IOException e) {
             throw new SQLException("Could not load db.properties file", e);
