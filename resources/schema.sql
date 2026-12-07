@@ -246,3 +246,84 @@ WHERE email LIKE '%@gearghats.com';
 SET SQL_SAFE_UPDATES = 1;
 
 SELECT user_id, name, email, role FROM users ORDER BY user_id;
+USE gear_and_ghats;
+
+SELECT user_id, name, email, role, level, exp_points
+FROM users
+ORDER BY user_id DESC
+LIMIT 5;
+desc users;
+USE gear_and_ghats;
+
+ALTER TABLE users
+ADD COLUMN location VARCHAR(100) DEFAULT NULL;
+USE gear_and_ghats;
+
+ALTER TABLE users
+ADD COLUMN bio VARCHAR(300) DEFAULT NULL,
+ADD COLUMN profile_image LONGTEXT DEFAULT NULL,
+ADD COLUMN banner_image LONGTEXT DEFAULT NULL;
+DESCRIBE users;
+select * from users;
+select * from route_waypoints;
+select * from routes;
+CREATE TABLE community_posts (
+    post_id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT NOT NULL,
+    route_id VARCHAR(50) NULL,
+    title VARCHAR(200),
+    content TEXT NOT NULL,
+    image_url LONGTEXT,
+    rating TINYINT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+        ON UPDATE CURRENT_TIMESTAMP,
+
+    FOREIGN KEY (user_id) REFERENCES users(user_id),
+    FOREIGN KEY (route_id) REFERENCES routes(route_id)
+        ON DELETE SET NULL
+);
+CREATE TABLE post_likes (
+    post_id INT NOT NULL,
+    user_id INT NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+
+    PRIMARY KEY (post_id, user_id),
+
+    FOREIGN KEY (post_id) REFERENCES community_posts(post_id)
+        ON DELETE CASCADE,
+    FOREIGN KEY (user_id) REFERENCES users(user_id)
+        ON DELETE CASCADE
+);
+CREATE TABLE post_comments (
+    comment_id INT AUTO_INCREMENT PRIMARY KEY,
+    post_id INT NOT NULL,
+    user_id INT NOT NULL,
+    comment_text TEXT NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+        ON UPDATE CURRENT_TIMESTAMP,
+
+    FOREIGN KEY (post_id) REFERENCES community_posts(post_id)
+        ON DELETE CASCADE,
+    FOREIGN KEY (user_id) REFERENCES users(user_id)
+        ON DELETE CASCADE
+);
+CREATE TABLE post_bookmarks (
+    post_id INT NOT NULL,
+    user_id INT NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+
+    PRIMARY KEY (post_id, user_id),
+
+    FOREIGN KEY (post_id) REFERENCES community_posts(post_id)
+        ON DELETE CASCADE,
+    FOREIGN KEY (user_id) REFERENCES users(user_id)
+        ON DELETE CASCADE
+);
+SHOW TABLES;
+describe post_comments;
+DESCRIBE community_posts;
+DESCRIBE post_likes;
+DESCRIBE post_bookmarks;
+DESCRIBE routes;
