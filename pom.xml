@@ -46,24 +46,25 @@
 
     </dependencies>
 
-    <build>
-        <sourceDirectory>${project.basedir}</sourceDirectory>
+   <build>
+    <sourceDirectory>${project.basedir}/..</sourceDirectory>
 
-        <plugins>
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-compiler-plugin</artifactId>
-                <version>3.14.0</version>
-                <configuration>
-                    <release>17</release>
-                    <includes>
-                        <include>**/*.java</include>
-                    </includes>
-                    <excludes>
-                        <exclude>target/**</exclude>
-                    </excludes>
-                </configuration>
-            </plugin>
+    <plugins>
+        <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-compiler-plugin</artifactId>
+            <version>3.14.0</version>
+            <configuration>
+                <release>17</release>
+                <includes>
+                    <include>ggbackend/**/*.java</include>
+                </includes>
+                <excludes>
+                    <exclude>ggbackend/target/**</exclude>
+                </excludes>
+            </configuration>
+        </plugin>
+
 
             <plugin>
                 <groupId>org.codehaus.mojo</groupId>
