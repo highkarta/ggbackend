@@ -4,6 +4,7 @@ package ggbackend.api;
 import io.javalin.Javalin;
 import ggbackend.util.DBConnection;
 import ggbackend.util.PasswordUtil;
+import ggbackend.util.AuthUtil;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -388,12 +389,17 @@ app.put("/api/users/{userId}/profile", ctx -> {
                     user.put("level", 0);
 user.put("exp_points", 0);
 
+                    // Generate token after successful registration
+                    String token = AuthUtil.createToken(userId);
+
                     ctx.status(201);
+                    ctx.header("Cache-Control", "no-store");
 
                     ctx.json(Map.of(
-                        "status", "success",
-                        "message", "Account created successfully!",
-                        "user", user
+                    "status", "success",
+                    "message", "Account created successfully!",
+                    "token", token,
+                    "user", user
                     ));
 
                 } catch (SQLException e) {
@@ -447,15 +453,16 @@ user.put("exp_points", 0);
 
             if (email.isBlank() || password.isBlank()) {
 
-                ctx.status(400);
-
-                ctx.json(Map.of(
-                    "status", "error",
-                    "message", "Email and password are required."
-                ));
-
-                return;
-            }
+            ctx.status(400);
+        
+            ctx.json(Map.of(
+                "status", "error",
+                "message", "Email and password are required."
+            ));
+        
+            return;
+            
+        }
             String sql =
             "SELECT user_id, name, email, password_hash, role, " +
             "is_active, level, exp_points, location, bio, " +
@@ -519,9 +526,18 @@ user.put("bio", rs.getString("bio"));
 user.put("profile_image", rs.getString("profile_image"));
 user.put("banner_image", rs.getString("banner_image"));
 
+                    // Generate authentication token
+                    String token = AuthUtil.createToken(
+                        rs.getInt("user_id")
+                    );
+                    
+                    // Return authenticated user and token
+                    ctx.header("Cache-Control", "no-store");
+                    
                     ctx.json(Map.of(
                         "status", "success",
                         "message", "Login successful!",
+                        "token", token,
                         "user", user
                     ));
                 }
@@ -693,6 +709,7 @@ user.put("banner_image", rs.getString("banner_image"));
 // GET /api/community/posts
 // ==========================================
 
+
 app.get("/api/community/posts", ctx -> {
 
     String sql = """
@@ -750,6 +767,7 @@ app.get("/api/community/posts", ctx -> {
         ));
     }
 });
+
 
 
 // ==========================================
@@ -964,6 +982,24 @@ app.get("/api/community/routes/{routeId}/posts", ctx -> {
                     "message", "Unable to fetch comments."
                 ));
             }
+        });
+
+                // ==========================================
+        // USER LOGOUT
+        // POST /api/auth/logout
+        // ==========================================
+
+        app.post("/api/auth/logout", ctx -> {
+        
+            String authorization =
+                ctx.header("Authorization");
+        
+            AuthUtil.invalidateToken(authorization);
+        
+            ctx.json(Map.of(
+                "status", "success",
+                "message", "Logged out successfully!"
+            ));
         });
 
 

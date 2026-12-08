@@ -6,6 +6,7 @@ ggbackend\exception\AuthenticationException.class
 ggbackend\model\Route.class
 ggbackend\util\GPXParser.class
 ggbackend\model\Bike.class
+ggbackend\util\AuthUtil$Session.class
 ggbackend\exception\GearGhatsException.class
 ggbackend\model\Rider.class
 ggbackend\api\ApiServer.class
@@ -29,6 +30,7 @@ ggbackend\model\User.class
 ggbackend\dao\CustomBikeDAO.class
 ggbackend\model\Subscription.class
 ggbackend\model\Blog.class
+ggbackend\util\AuthUtil.class
 ggbackend\service\RouteService.class
 ggbackend\dao\impl\CustomBikeDAOImpl.class
 ggbackend\model\CustomRoute.class
