@@ -108,4 +108,30 @@ public final class AuthUtil {
 
         sessions.remove(token);
     }
-}
+
+    // ==========================================
+    // VERIFY SESSION COOKIE
+    // ==========================================
+    
+    public static Integer getUserIdFromCookie(String token) {
+    
+        if (token == null || token.isBlank()) {
+            return null;
+        }
+    
+        return getUserId("Bearer " + token);
+    }
+    
+    // ==========================================
+    // INVALIDATE SESSION COOKIE
+    // ==========================================
+    
+    public static void invalidateCookie(String token) {
+    
+        if (token == null || token.isBlank()) {
+            return;
+        }
+    
+        invalidateToken("Bearer " + token);
+    }
+    }
