@@ -29,6 +29,7 @@ ggbackend\model\User.class
 ggbackend\dao\CustomBikeDAO.class
 ggbackend\model\Subscription.class
 ggbackend\model\Blog.class
+ggbackend\util\AuthUtil.class
 ggbackend\service\RouteService.class
 ggbackend\dao\impl\CustomBikeDAOImpl.class
 ggbackend\model\CustomRoute.class
