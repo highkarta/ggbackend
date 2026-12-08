@@ -6,7 +6,6 @@ ggbackend\exception\AuthenticationException.class
 ggbackend\model\Route.class
 ggbackend\util\GPXParser.class
 ggbackend\model\Bike.class
-ggbackend\util\AuthUtil$Session.class
 ggbackend\exception\GearGhatsException.class
 ggbackend\model\Rider.class
 ggbackend\api\ApiServer.class
