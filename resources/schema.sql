@@ -1,3 +1,4 @@
+
 CREATE DATABASE IF NOT EXISTS gear_and_ghats;
 USE gear_and_ghats;
 
@@ -327,3 +328,94 @@ DESCRIBE community_posts;
 DESCRIBE post_likes;
 DESCRIBE post_bookmarks;
 DESCRIBE routes;
+
+DESCRIBE community_posts;
+SHOW CREATE TABLE community_posts;
+
+SELECT user_id, name, role
+FROM users;
+
+SELECT route_id, title
+FROM routes;
+
+INSERT INTO community_posts
+(user_id, route_id, title, content, image_url, rating)
+SELECT
+    u.user_id,
+    r.route_id,
+    CONCAT('Sample review: ', r.title),
+    'A wonderful riding experience with beautiful scenery.
+    Make sure to carry essential riding gear and check
+    road conditions before starting your journey.',
+    NULL,
+    5
+FROM routes r
+CROSS JOIN (
+    SELECT user_id
+    FROM users
+    WHERE is_active = TRUE
+    ORDER BY user_id
+    LIMIT 1
+) u
+ORDER BY r.route_id
+LIMIT 3;
+
+INSERT INTO community_posts
+(user_id, route_id, title, content, image_url, rating)
+SELECT
+    u.user_id,
+    NULL,
+    p.title,
+    p.content,
+    NULL,
+    NULL
+FROM (
+    SELECT user_id
+    FROM users
+    WHERE is_active = TRUE
+    ORDER BY user_id
+    LIMIT 1
+) u
+CROSS JOIN (
+    SELECT
+        'Sample: Essential Gear for Long Rides' AS title,
+        'Always carry a puncture repair kit, first aid kit,
+        riding gloves, rain gear and sufficient drinking water.'
+        AS content
+
+    UNION ALL
+
+    SELECT
+        'Sample: Planning a Weekend Ride',
+        'Looking for scenic routes for a weekend motorcycle
+        trip. Any recommendations from fellow riders?'
+
+    UNION ALL
+
+    SELECT
+        'Sample: Motorcycle Maintenance Tips',
+        'Check tyre pressure, chain lubrication, engine oil
+        and brakes before every long-distance ride.'
+
+    UNION ALL
+
+    SELECT
+        'Sample: Riding Through the Mountains',
+        'Start early, take regular breaks and avoid riding
+        through unfamiliar mountain roads after dark.'
+) p;
+
+SELECT
+    p.post_id,
+    u.name AS author_name,
+    r.title AS route_title,
+    p.title,
+    p.content,
+    p.rating,
+    p.created_at
+FROM community_posts p
+JOIN users u ON p.user_id = u.user_id
+LEFT JOIN routes r ON p.route_id = r.route_id
+ORDER BY p.created_at DESC;
+
+select * from users;
