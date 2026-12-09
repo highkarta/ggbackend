@@ -1,0 +1,85 @@
+-- ============================================================
+-- GEAR & GHATS
+-- Default Route Seed Data
+-- ============================================================
+-- Run after schema.sql on a fresh database.
+-- Run only once.
+-- Contains 12 published routes and 36 route waypoints.
+-- ============================================================
+
+USE gear_and_ghats;
+
+START TRANSACTION;
+
+-- 1. Default Published Routes
+
+INSERT INTO routes (route_id, title, image_url, riders_count, difficulty, terrain, distance_km, elevation_gain_m, est_time, rating, best_season) VALUES
+('route-1', 'Ladakh Circuit', 'https://images.unsplash.com/photo-1581793745862-99fde7fa73d2?auto=format&fit=crop&w=800&q=80', 7989, 'Advanced', 'Mountain', 720, 3500, '18-20 hrs', 4.8, 'May – Oct'),
+('route-2', 'Nilgiri Pass', 'https://images.unsplash.com/photo-1776601797809-bedcb814c290?auto=format&fit=crop&w=800&q=80', 3210, 'Intermediate', 'Gravel', 2650, 2200, '50-52 hrs', 4.6, 'Oct – Mar'),
+('route-3', 'Manali to Leh Highway', 'https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=800&q=80', 12450, 'Expert', 'Mountain', 700, 4500, '16-18 hrs', 4.9, 'Jun – Sep'),
+('route-4', 'Spiti Valley Loop', 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80', 5820, 'Advanced', 'Off-Road', 500, 3800, '14-16 hrs', 4.8, 'Jun – Oct'),
+('route-5', 'Munnar Tea Gardens', 'https://images.unsplash.com/photo-1596895111956-bf1cf0599ce5?auto=format&fit=crop&w=800&q=80', 8940, 'Easy', 'Paved', 2600, 1600, '48-50 hrs', 4.7, 'Sep – Mar'),
+('route-6', 'Zuluk Silk Route', 'https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=800&q=80', 2110, 'Intermediate', 'Mountain', 1550, 2800, '32-34 hrs', 4.8, 'Aug – Nov'),
+('route-7', 'Valparai 40 Hairpins', 'https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?auto=format&fit=crop&w=800&q=80', 4630, 'Intermediate', 'Paved', 2700, 1100, '50-52 hrs', 4.6, 'Oct – Mar'),
+('route-8', 'Rann of Kutch Circuit', 'https://images.unsplash.com/photo-1664150543913-66f20bf84ba9?auto=format&fit=crop&w=800&q=80', 6150, 'Easy', 'Off-Road', 1180, 100, '20-22 hrs', 4.5, 'Nov – Feb'),
+('route-9', 'Coorg Coffee Trails', 'https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=800&q=80', 7320, 'Easy', 'Gravel', 2350, 900, '42-44 hrs', 4.6, 'Oct – Mar'),
+('route-10', 'Konkan Highway', 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80', 9810, 'Intermediate', 'Coastal', 1550, 600, '28-30 hrs', 4.8, 'Nov – Feb'),
+('route-11', 'Nandi Hills Climb', 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=800&q=80', 15200, 'Intermediate', 'Paved', 2300, 400, '40-42 hrs', 4.5, 'Sep – Feb'),
+('route-12', 'Sach Pass Adventure', 'https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=800&q=80', 1420, 'Expert', 'Off-Road', 480, 3100, '13-15 hrs', 4.9, 'Jul – Oct');
+
+-- 2. Default Route Waypoints
+
+INSERT INTO route_waypoints (route_id, name, type, description, latitude, longitude) VALUES
+('route-1', 'Pangong Lake', 'Lake', 'A spectacular high-altitude lake known for its changing shades of blue.', 33.7595, 78.6674),
+('route-1', 'Nubra Valley', 'Valley', 'Explore wide valleys, mountain scenery, and the sand dunes near Hunder.', 34.6853, 77.5644),
+('route-1', 'Thiksey Monastery', 'Monastery', 'A hilltop monastery with traditional architecture and views of the Indus Valley.', 34.0578, 77.6675),
+
+('route-2', 'Doddabetta Peak', 'Viewpoint', 'A popular high point offering expansive views of the Nilgiri Hills.', 11.4001, 76.7359),
+('route-2', 'Ooty Botanical Gardens', 'Garden', 'A landscaped garden with diverse plants and peaceful walking paths.', 11.4167, 76.7114),
+('route-2', 'Coonoor', 'Hill town', 'Explore tea gardens, green hills, and quiet viewpoints.', 11.353, 76.7959),
+
+('route-3', 'Sissu', 'Village', 'A mountain village surrounded by waterfalls and Himalayan scenery.', 32.484, 77.1606),
+('route-3', 'Jispa', 'Riverside stop', 'A peaceful stop along the Bhaga River, often used by travelers.', 32.6465, 77.1684),
+('route-3', 'More Plains', 'High-altitude landscape', 'An expansive high-altitude plateau with sweeping mountain views.', 33.3, 78.0),
+
+('route-4', 'Key Monastery', 'Monastery', 'A famous hilltop monastery overlooking the Spiti River valley.', 32.2985, 78.0081),
+('route-4', 'Kibber Village', 'Village', 'A high-altitude village surrounded by rugged mountain scenery.', 32.3634, 78.0106),
+('route-4', 'Chandratal Lake', 'Lake', 'A beautiful alpine lake reached by seasonal mountain roads and trails.', 32.4756, 77.6163),
+
+('route-5', 'Tea Museum', 'Museum', 'Discover the region''s tea-growing history and processing traditions.', 10.0892, 77.0597),
+('route-5', 'Mattupetty Dam', 'Lake and dam', 'Enjoy reservoir views surrounded by green hills.', 10.105, 77.1268),
+('route-5', 'Top Station', 'Viewpoint', 'A popular viewpoint with expansive views across the Western Ghats.', 10.1262, 77.2486),
+
+('route-6', 'Zuluk Viewpoint', 'Viewpoint', 'See the famous series of winding mountain bends.', 27.275, 88.78),
+('route-6', 'Thambi Viewpoint', 'Viewpoint', 'A well-known viewpoint overlooking the hairpin bends and surrounding hills.', 27.2758, 88.805),
+('route-6', 'Nathang Valley', 'Valley', 'A high-altitude valley with wide-open landscapes and changing seasonal colors.', 27.332, 88.805),
+
+('route-7', 'Aliyar Dam', 'Dam', 'A scenic reservoir near the foothills of the Western Ghats.', 10.478, 76.973),
+('route-7', 'Valparai Tea Estates', 'Tea plantation', 'Ride through green tea estates and peaceful mountain scenery.', 10.326, 76.951),
+('route-7', 'Loam''s View Point', 'Viewpoint', 'A scenic stop overlooking the surrounding hills and winding roads.', 10.465, 76.973),
+
+('route-8', 'White Rann', 'Salt desert', 'Experience the vast white salt flats, especially beautiful around sunset.', 23.833, 69.8),
+('route-8', 'Kalo Dungar', 'Viewpoint', 'A high point offering broad views of the surrounding Rann.', 23.833, 69.53),
+('route-8', 'Bhuj', 'Heritage town', 'Explore local crafts, markets, and regional heritage.', 23.241, 69.6669),
+
+('route-9', 'Abbey Falls', 'Waterfall', 'A popular waterfall set amid lush greenery and coffee plantations.', 12.4588, 75.721),
+('route-9', 'Raja''s Seat', 'Viewpoint', 'A garden viewpoint known for its sweeping valley views.', 12.421, 75.738),
+('route-9', 'Coffee Plantations', 'Plantation', 'Discover Coorg''s coffee-growing landscapes and plantation culture.', 12.38, 75.75),
+
+('route-10', 'Ganpatipule Beach', 'Beach', 'A coastal stop known for its sandy beach and nearby temple.', 17.1448, 73.2666),
+('route-10', 'Sindhudurg Fort', 'Historic fort', 'A historic sea fort located off the Malvan coast.', 16.041, 73.463),
+('route-10', 'Tarkarli Beach', 'Beach', 'A popular coastal destination with clear waters and sandy shores.', 16.015, 73.513),
+
+('route-11', 'Nandi Hills Viewpoint', 'Viewpoint', 'Enjoy panoramic views from the hilltop on clear mornings.', 13.3702, 77.6835),
+('route-11', 'Tipu''s Drop', 'Historic viewpoint', 'A well-known historic cliffside viewpoint within the Nandi Hills area.', 13.3705, 77.682),
+('route-11', 'Bhoga Nandeeshwara Temple', 'Temple', 'A historic temple complex at the foothills of Nandi Hills.', 13.4056, 77.6833),
+
+('route-12', 'Chamba', 'Heritage town', 'A historic Himalayan town and a common starting point for regional journeys.', 32.5534, 76.1258),
+('route-12', 'Sach Pass', 'Mountain pass', 'A remote high mountain pass known for challenging roads and rugged scenery.', 33.03, 76.37),
+('route-12', 'Pangi Valley', 'Valley', 'A remote Himalayan valley with dramatic landscapes and traditional villages.', 32.75, 76.45);
+
+COMMIT;
+
+-- ============================================================
+-- END OF SEED DATA
+-- ============================================================
