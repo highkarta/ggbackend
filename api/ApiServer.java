@@ -52,6 +52,20 @@ try {
     );
 }
 
+// ROUTE COVER IMAGE STORAGE DIRECTORY (CREATOR SUBMISSIONS)
+Path routeUploadDir = Paths.get(
+    "uploads", "routes"
+).toAbsolutePath().normalize();
+
+try {
+    Files.createDirectories(routeUploadDir);
+} catch (IOException e) {
+    throw new RuntimeException(
+        "Unable to create route uploads directory.",
+        e
+    );
+}
+
 Javalin app = Javalin.create(config -> {
 
     // ALLOW REQUESTS UP TO 6 MB
@@ -77,6 +91,18 @@ Javalin app = Javalin.create(config -> {
 
         staticFiles.directory =
             communityUploadDir.toString();
+
+        staticFiles.location = Location.EXTERNAL;
+
+    });
+
+    // SERVE ROUTE COVER IMAGES
+    config.staticFiles.add(staticFiles -> {
+
+        staticFiles.hostedPath = "/uploads/routes";
+
+        staticFiles.directory =
+            routeUploadDir.toString();
 
         staticFiles.location = Location.EXTERNAL;
 
@@ -3713,6 +3739,12 @@ app.get("/api/community/bookmarks", ctx -> {
                 "message", "Logged out successfully."
             ));
         });
+
+        // ==========================================
+        // CREATOR SUBMISSIONS + ADMIN APPROVAL
+        // ==========================================
+
+        CreatorRoutes.register(app, routeUploadDir);
 
         // ==========================================
         // START SERVER

@@ -396,13 +396,6 @@ CROSS JOIN (
         'Sample: Motorcycle Maintenance Tips',
         'Check tyre pressure, chain lubrication, engine oil
         and brakes before every long-distance ride.'
-
-    UNION ALL
-
-    SELECT
-        'Sample: Riding Through the Mountains',
-        'Start early, take regular breaks and avoid riding
-        through unfamiliar mountain roads after dark.'
 ) p;
 
 SELECT
