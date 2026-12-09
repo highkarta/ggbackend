@@ -137,7 +137,6 @@ CREATE TABLE IF NOT EXISTS route_waypoints (
         ON DELETE CASCADE
 );
 
-
 -- ============================================================
 -- SECTION 4: COMMUNITY
 -- ============================================================
@@ -247,17 +246,23 @@ CREATE TABLE IF NOT EXISTS route_submissions (
     est_time VARCHAR(50) NOT NULL,
     best_season VARCHAR(50) NULL,
     image_url VARCHAR(500) NOT NULL,
+
     approval_status ENUM(
         'pending',
         'approved',
         'rejected'
     ) NOT NULL DEFAULT 'pending',
+
     admin_feedback TEXT NULL,
     reviewed_by INT NULL,
     reviewed_at DATETIME NULL,
     published_route_id VARCHAR(50) NULL,
-    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+
+    created_at DATETIME NOT NULL
+        DEFAULT CURRENT_TIMESTAMP,
+
+    updated_at DATETIME NOT NULL
+        DEFAULT CURRENT_TIMESTAMP
         ON UPDATE CURRENT_TIMESTAMP,
 
     UNIQUE KEY uq_submission_published_route (
@@ -312,7 +317,6 @@ CREATE TABLE IF NOT EXISTS route_submission_waypoints (
         REFERENCES route_submissions(submission_id)
         ON DELETE CASCADE
 );
-
 
 -- ============================================================
 -- END OF DATABASE SCHEMA
