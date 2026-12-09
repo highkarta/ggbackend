@@ -419,3 +419,326 @@ LEFT JOIN routes r ON p.route_id = r.route_id
 ORDER BY p.created_at DESC;
 
 select * from users;
+
+
+SELECT *
+FROM community_posts
+ORDER BY post_id DESC;
+
+SELECT route_id, title
+FROM routes
+ORDER BY title;
+
+SELECT
+    p.post_id,
+    p.user_id,
+    p.content,
+    p.route_id,
+    r.title AS route_title,
+    p.rating,
+    p.created_at
+FROM community_posts p
+LEFT JOIN routes r
+    ON p.route_id = r.route_id
+ORDER BY p.post_id DESC;
+
+SELECT
+    p.post_id,
+    p.user_id,
+    r.title AS route_title,
+    p.content,
+    p.rating,
+    p.created_at
+FROM community_posts p
+LEFT JOIN routes r
+    ON p.route_id = r.route_id
+ORDER BY p.post_id DESC;
+
+SHOW COLUMNS FROM community_posts
+LIKE 'image_url';
+
+SELECT
+    post_id,
+    user_id,
+    title,
+    content,
+    route_id,
+    rating,
+    image_url
+FROM community_posts
+ORDER BY post_id DESC;
+
+SELECT
+    p.post_id,
+    p.user_id,
+    p.content,
+    r.title AS route_title,
+    p.rating,
+    p.image_url,
+    p.created_at
+FROM community_posts p
+LEFT JOIN routes r
+    ON p.route_id = r.route_id
+ORDER BY p.post_id DESC;
+
+USE gear_and_ghats;
+
+SHOW CREATE TABLE post_likes;
+SHOW INDEX FROM post_likes;
+
+SELECT *
+FROM post_likes
+ORDER BY created_at DESC;
+SELECT * FROM post_likes;
+SELECT
+    pl.post_id,
+    pl.user_id,
+    u.name AS liked_by,
+    pl.created_at
+FROM post_likes pl
+JOIN users u
+    ON pl.user_id = u.user_id
+ORDER BY pl.created_at DESC;
+
+SELECT
+    p.post_id,
+    p.content,
+    COUNT(pl.user_id) AS total_likes
+FROM community_posts p
+LEFT JOIN post_likes pl
+    ON p.post_id = pl.post_id
+GROUP BY p.post_id, p.content
+ORDER BY p.post_id DESC;
+
+SELECT * FROM post_likes;
+
+DESCRIBE post_comments;
+SHOW INDEX FROM post_comments;
+SELECT * FROM post_comments;
+SHOW CREATE TABLE post_comments;
+
+SELECT
+    COLUMN_NAME,
+    REFERENCED_TABLE_NAME,
+    REFERENCED_COLUMN_NAME
+FROM information_schema.KEY_COLUMN_USAGE
+WHERE TABLE_SCHEMA = 'gear_and_ghats'
+AND TABLE_NAME = 'post_comments'
+AND REFERENCED_TABLE_NAME IS NOT NULL;
+
+USE gear_and_ghats;
+
+SELECT *
+FROM post_comments
+ORDER BY comment_id DESC;
+
+SELECT
+    c.comment_id,
+    c.post_id,
+    c.user_id,
+    u.name AS author_name,
+    c.comment_text,
+    c.created_at
+FROM post_comments c
+JOIN users u
+    ON c.user_id = u.user_id
+ORDER BY c.comment_id DESC;
+
+
+
+SELECT *
+FROM post_comments
+ORDER BY comment_id DESC;
+
+SELECT
+    p.post_id,
+    COUNT(c.comment_id) AS total_comments
+FROM community_posts p
+LEFT JOIN post_comments c
+    ON p.post_id = c.post_id
+GROUP BY p.post_id
+ORDER BY p.post_id DESC;
+
+SELECT
+    c.comment_id,
+    c.post_id,
+    c.user_id,
+    u.name AS author_name,
+    c.comment_text,
+    c.created_at
+FROM post_comments c
+JOIN users u
+    ON c.user_id = u.user_id
+ORDER BY c.comment_id DESC;
+
+DESCRIBE post_bookmarks;
+SHOW CREATE TABLE post_bookmarks;
+SELECT * FROM post_bookmarks;
+SELECT
+    COLUMN_NAME,
+    CONSTRAINT_NAME,
+    REFERENCED_TABLE_NAME,
+    REFERENCED_COLUMN_NAME
+FROM information_schema.KEY_COLUMN_USAGE
+WHERE TABLE_SCHEMA = 'gear_and_ghats'
+AND TABLE_NAME = 'post_bookmarks'
+AND REFERENCED_TABLE_NAME IS NOT NULL;
+
+USE gear_and_ghats;
+
+SELECT *
+FROM post_bookmarks
+ORDER BY created_at DESC;
+
+SELECT
+    b.post_id,
+    b.user_id,
+    u.name AS user_name,
+    p.title AS post_title,
+    b.created_at
+FROM post_bookmarks b
+JOIN users u
+    ON b.user_id = u.user_id
+JOIN community_posts p
+    ON b.post_id = p.post_id
+ORDER BY b.created_at DESC;
+
+SELECT * FROM post_bookmarks;
+
+SELECT
+    post_id,
+    user_id,
+    created_at
+FROM post_bookmarks
+ORDER BY post_id, user_id;
+
+USE gear_and_ghats;
+
+SELECT
+    b.post_id,
+    b.user_id,
+    u.name AS user_name,
+    b.created_at
+FROM post_bookmarks b
+JOIN users u
+    ON b.user_id = u.user_id
+ORDER BY b.post_id, b.user_id;
+
+USE gear_and_ghats;
+
+SELECT
+    b.post_id,
+    b.user_id AS bookmark_owner_id,
+    u.name AS bookmark_owner,
+    p.title AS post_title,
+    p.user_id AS post_author_id,
+    b.created_at AS bookmarked_at
+FROM post_bookmarks b
+JOIN users u
+    ON b.user_id = u.user_id
+JOIN community_posts p
+    ON b.post_id = p.post_id
+ORDER BY
+    b.user_id,
+    b.created_at DESC,
+    b.post_id DESC;
+    
+    USE gear_and_ghats;
+
+SELECT
+    p.post_id,
+    p.title,
+    u.user_id,
+    u.name AS user_name,
+
+    EXISTS (
+        SELECT 1
+        FROM post_bookmarks pb
+        WHERE pb.post_id = p.post_id
+        AND pb.user_id = u.user_id
+    ) AS is_bookmarked
+
+FROM community_posts p
+
+CROSS JOIN users u
+
+WHERE u.is_active = TRUE
+
+ORDER BY u.user_id, p.post_id;
+
+USE gear_and_ghats;
+
+SELECT
+    b.post_id,
+    b.user_id,
+    u.name AS bookmark_owner,
+    p.title AS post_title,
+    b.created_at
+FROM post_bookmarks b
+JOIN users u
+    ON b.user_id = u.user_id
+JOIN community_posts p
+    ON b.post_id = p.post_id
+ORDER BY b.created_at DESC;
+
+USE gear_and_ghats;
+
+SELECT
+    p.post_id,
+    p.route_id,
+    u.name AS author_name,
+    p.title,
+    p.rating,
+
+    (
+        SELECT COUNT(*)
+        FROM post_likes pl
+        WHERE pl.post_id = p.post_id
+    ) AS likes_count,
+
+    p.created_at
+
+FROM community_posts p
+
+JOIN users u
+    ON p.user_id = u.user_id
+
+WHERE p.route_id = 'YOUR_ROUTE_ID'
+  AND p.rating BETWEEN 1 AND 5
+  AND u.is_active = TRUE
+
+ORDER BY
+    likes_count DESC,
+    p.rating DESC,
+    p.created_at DESC,
+    p.post_id DESC
+
+LIMIT 3;
+
+SELECT
+    COUNT(*) AS total_experiences,
+
+    COUNT(
+        CASE
+            WHEN p.rating BETWEEN 1 AND 5
+            THEN 1
+        END
+    ) AS total_ratings,
+
+    ROUND(
+        AVG(
+            CASE
+                WHEN p.rating BETWEEN 1 AND 5
+                THEN p.rating
+            END
+        ),
+        1
+    ) AS average_rating
+
+FROM community_posts p
+
+JOIN users u
+    ON p.user_id = u.user_id
+
+WHERE p.route_id = 'YOUR_ROUTE_ID'
+  AND u.is_active = TRUE;
