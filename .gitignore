@@ -7,5 +7,6 @@ bin/
 classes/
 ggbackend.iml
 target/
+
 # User uploaded images
 uploads/
