@@ -1,11 +1,44 @@
-resources/db.properties
+
+# ==========================================
+# Java compiled files
+# ==========================================
 *.class
 bin/
+classes/
+target/
+
+# ==========================================
+# IDE configuration
+# ==========================================
 .classpath
 .project
+.settings/
 .idea/
-classes/
-ggbackend.iml
-target/
-# User uploaded images
+*.iml
+
+# ==========================================
+# Database configuration and secrets
+# ==========================================
+resources/db.properties
+.env
+.env.*
+!.env.example
+
+# ==========================================
+# User uploaded files
+# ==========================================
 uploads/
+
+# ==========================================
+# Logs and temporary files
+# ==========================================
+*.log
+*.tmp
+*.temp
+
+# ==========================================
+# Operating system files
+# ==========================================
+.DS_Store
+Thumbs.db
+Desktop.ini
