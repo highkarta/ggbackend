@@ -30,6 +30,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 import java.util.regex.Pattern;
+import ggbackend.util.ServerConfig;
 
 /**
  * Creator route submissions + admin approval endpoints.
@@ -37,8 +38,11 @@ import java.util.regex.Pattern;
  */
 public final class CreatorRoutes {
 
-    private static final String ALLOWED_ORIGIN = "http://localhost:5173";
-    private static final String IMAGE_BASE_URL = "http://localhost:7070/uploads/routes/";
+    private static final String ALLOWED_ORIGIN =
+        ServerConfig.FRONTEND_ORIGIN;
+
+private static final String IMAGE_BASE_URL =
+        ServerConfig.ROUTE_IMAGE_BASE_URL;
     private static final Pattern IMAGE_NAME =
         Pattern.compile("[0-9a-f\\-]{36}\\.(png|jpg)");
     private static final long MAX_IMAGE_BYTES = 5L * 1024 * 1024;

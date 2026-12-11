@@ -4,7 +4,7 @@ import io.javalin.Javalin;
 import io.javalin.http.UploadedFile;
 import ggbackend.util.DBConnection;
 import ggbackend.util.AuthUtil;
-
+import ggbackend.util.ServerConfig;
 import java.sql.*;
 import java.util.*;
 import java.io.*;
@@ -156,7 +156,7 @@ app.post("/api/community/posts", ctx -> {
     // VERIFY REQUEST ORIGIN
     String origin = ctx.header("Origin");
 
-    if (!"http://localhost:5173".equals(origin)) {
+    if (!ServerConfig.isAllowedOrigin(origin)) {
         ctx.status(403);
         ctx.json(Map.of(
             "status", "error",
@@ -461,7 +461,7 @@ app.post("/api/community/posts", ctx -> {
                 }
 
                 imageUrl =
-                    "http://localhost:7070/uploads/community/"
+                    ServerConfig.COMMUNITY_IMAGE_BASE_URL
                     + fileName;
 
             } finally {
@@ -753,7 +753,7 @@ app.post("/api/community/posts/{postId}/like", ctx -> {
     // CSRF PROTECTION
     String origin = ctx.header("Origin");
 
-    if (!"http://localhost:5173".equals(origin)) {
+    if (!ServerConfig.isAllowedOrigin(origin)) {
 
         ctx.status(403);
 
@@ -933,7 +933,7 @@ app.delete("/api/community/posts/{postId}/like", ctx -> {
     // CSRF PROTECTION
     String origin = ctx.header("Origin");
 
-    if (!"http://localhost:5173".equals(origin)) {
+    if (!ServerConfig.isAllowedOrigin(origin)) {
 
         ctx.status(403);
 
@@ -1278,8 +1278,7 @@ app.post("/api/community/posts/{postId}/comments", ctx -> {
     // VERIFY REQUEST ORIGIN (CSRF PROTECTION)
     String origin = ctx.header("Origin");
 
-    if (!"http://localhost:5173".equals(origin)) {
-
+    if (!ServerConfig.isAllowedOrigin(origin)) {
         ctx.status(403);
 
         ctx.json(Map.of(
@@ -1578,7 +1577,7 @@ app.delete("/api/community/posts/{postId}/comments/{commentId}", ctx -> {
     // VERIFY REQUEST ORIGIN (CSRF PROTECTION)
     String origin = ctx.header("Origin");
 
-    if (!"http://localhost:5173".equals(origin)) {
+    if (!ServerConfig.isAllowedOrigin(origin)) {
 
         ctx.status(403);
 
@@ -1740,7 +1739,7 @@ app.post("/api/community/posts/{postId}/bookmark", ctx -> {
     // VERIFY REQUEST ORIGIN (CSRF PROTECTION)
     String origin = ctx.header("Origin");
 
-    if (!"http://localhost:5173".equals(origin)) {
+    if (!ServerConfig.isAllowedOrigin(origin)) {
 
         ctx.status(403);
 
@@ -1939,7 +1938,7 @@ app.delete("/api/community/posts/{postId}/bookmark", ctx -> {
     // VERIFY REQUEST ORIGIN (CSRF PROTECTION)
     String origin = ctx.header("Origin");
 
-    if (!"http://localhost:5173".equals(origin)) {
+    if (!ServerConfig.isAllowedOrigin(origin)) {
 
         ctx.status(403);
 

@@ -1,5 +1,6 @@
-
 package ggbackend.api;
+
+import ggbackend.util.ServerConfig;
 
 import io.javalin.Javalin;
 import io.javalin.http.staticfiles.Location;
@@ -56,7 +57,11 @@ public class ApiServer {
             config.bundledPlugins.enableCors(cors -> {
 
                 cors.addRule(it -> {
-                    it.allowHost("http://localhost:5173");
+
+                    it.allowHost(
+                        ServerConfig.FRONTEND_ORIGIN
+                    );
+
                     it.allowCredentials = true;
                 });
 
@@ -66,7 +71,9 @@ public class ApiServer {
             config.staticFiles.add(staticFiles -> {
 
                 staticFiles.hostedPath = "/uploads/community";
-                staticFiles.directory = communityUploadDir.toString();
+                staticFiles.directory =
+                        communityUploadDir.toString();
+
                 staticFiles.location = Location.EXTERNAL;
 
             });
@@ -75,7 +82,9 @@ public class ApiServer {
             config.staticFiles.add(staticFiles -> {
 
                 staticFiles.hostedPath = "/uploads/routes";
-                staticFiles.directory = routeUploadDir.toString();
+                staticFiles.directory =
+                        routeUploadDir.toString();
+
                 staticFiles.location = Location.EXTERNAL;
 
             });
@@ -98,10 +107,21 @@ public class ApiServer {
         // START SERVER
         // ==========================================
 
-        app.start(7070);
+        app.start("0.0.0.0", ServerConfig.PORT);
 
         System.out.println(
-            "Gear & Ghats API running on port 7070"
+            "Gear & Ghats API running on port "
+            + ServerConfig.PORT
+        );
+
+        System.out.println(
+            "Allowed frontend origin: "
+            + ServerConfig.FRONTEND_ORIGIN
+        );
+
+        System.out.println(
+            "Backend base URL: "
+            + ServerConfig.BACKEND_BASE_URL
         );
     }
 }
