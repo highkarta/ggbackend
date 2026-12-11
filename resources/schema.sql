@@ -100,23 +100,35 @@ CREATE TABLE IF NOT EXISTS bikes (
 
 -- 6. Published Routes
 
+-- 6. Published Routes
+
 CREATE TABLE IF NOT EXISTS routes (
     route_id VARCHAR(50) PRIMARY KEY,
     title VARCHAR(100) NOT NULL,
+    description TEXT NULL,
     image_url VARCHAR(500),
     riders_count INT DEFAULT 0,
+
     difficulty ENUM(
         'Easy',
         'Intermediate',
         'Advanced',
         'Expert'
     ) NOT NULL,
+
     terrain VARCHAR(50),
     distance_km DOUBLE,
     elevation_gain_m DOUBLE,
     est_time VARCHAR(50),
     rating DOUBLE,
-    best_season VARCHAR(50)
+    best_season VARCHAR(50),
+
+    published_by_admin INT NULL,
+
+    CONSTRAINT fk_route_publishing_admin
+        FOREIGN KEY (published_by_admin)
+        REFERENCES users(user_id)
+        ON DELETE SET NULL
 );
 
 
