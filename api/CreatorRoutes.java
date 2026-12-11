@@ -30,6 +30,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 import java.util.regex.Pattern;
+import ggbackend.util.ServerConfig;
 
 /**
  * Creator route submissions + admin approval endpoints.
@@ -37,8 +38,11 @@ import java.util.regex.Pattern;
  */
 public final class CreatorRoutes {
 
-    private static final String ALLOWED_ORIGIN = "http://localhost:5173";
-    private static final String IMAGE_BASE_URL = "http://localhost:7070/uploads/routes/";
+    private static final String ALLOWED_ORIGIN =
+        ServerConfig.FRONTEND_ORIGIN;
+
+private static final String IMAGE_BASE_URL =
+        ServerConfig.ROUTE_IMAGE_BASE_URL;
     private static final Pattern IMAGE_NAME =
         Pattern.compile("[0-9a-f\\-]{36}\\.(png|jpg)");
     private static final long MAX_IMAGE_BYTES = 5L * 1024 * 1024;
@@ -290,6 +294,55 @@ public final class CreatorRoutes {
 
         // ---------- ADMIN ----------
 
+        // Admin dashboard statistics.
+        app.get("/api/admin/stats", safe(ctx -> {
+            if (requireRole(ctx, "ADMIN") == null) return;
+
+            String sql = "SELECT (SELECT COUNT(*) FROM routes) AS published_routes, "
+                + "COUNT(*) AS total_submissions, "
+                + "COUNT(CASE WHEN approval_status = 'pending' THEN 1 END) AS pending, "
+                + "COUNT(CASE WHEN approval_status = 'approved' THEN 1 END) AS approved, "
+                + "COUNT(CASE WHEN approval_status = 'rejected' THEN 1 END) AS rejected "
+                + "FROM route_submissions";
+
+            try (Connection conn = DBConnection.getConnection();
+                 PreparedStatement ps = conn.prepareStatement(sql);
+                 ResultSet rs = ps.executeQuery()) {
+                rs.next();
+                ctx.json(Map.of("status", "success", "stats", Map.of(
+                    "published_routes", rs.getLong("published_routes"),
+                    "total_submissions", rs.getLong("total_submissions"),
+                    "pending", rs.getLong("pending"),
+                    "approved", rs.getLong("approved"),
+                    "rejected", rs.getLong("rejected")
+                )));
+            }
+        }));
+
+        // List Creator submissions, optionally filtered by approval status.
+        app.get("/api/admin/submissions", safe(ctx -> {
+            if (requireRole(ctx, "ADMIN") == null) return;
+
+            String status = ctx.queryParam("status");
+            if (status == null || status.isBlank()) status = "all";
+            status = status.trim().toLowerCase(java.util.Locale.ROOT);
+
+            if (!java.util.Set.of("all", "pending", "approved", "rejected").contains(status)) {
+                throw new ApiError(400, "Invalid submission status.");
+            }
+
+            try (Connection conn = DBConnection.getConnection()) {
+                List<Map<String, Object>> list;
+                String order = "s.created_at DESC, s.submission_id DESC";
+                if ("all".equals(status)) {
+                    list = querySubmissions(conn, "1 = 1", order, true);
+                } else {
+                    list = querySubmissions(conn, "s.approval_status = ?", order, true, status);
+                }
+                ctx.json(Map.of("status", "success", "submissions", list));
+            }
+        }));
+
         app.get("/api/admin/routes/pending", safe(ctx -> {
             if (requireRole(ctx, "ADMIN") == null) return;
 
@@ -314,6 +367,99 @@ public final class CreatorRoutes {
                 if (sub == null) throw new ApiError(404, "Submission not found.");
 
                 ctx.json(Map.of("status", "success", "submission", sub));
+            }
+        }));
+
+        // Admin direct publishing (no Creator submission required).
+        app.post("/api/admin/routes", safe(ctx -> {
+            if (!originAllowed(ctx)) return;
+            Integer adminId = requireRole(ctx, "ADMIN");
+            if (adminId == null) return;
+
+            ParsedRequest req = parseRequest(ctx);
+            RouteInput r = req.input();
+            if (req.cover() == null) {
+                throw new ApiError(400, "A cover image is required.");
+            }
+
+            String fileName = saveImage(req.cover(), uploadDir);
+            String imageUrl = IMAGE_BASE_URL + fileName;
+            boolean committed = false;
+            String routeId;
+
+            try {
+                synchronized (PUBLISH_LOCK) {
+                    try (Connection conn = DBConnection.getConnection()) {
+                        conn.setAutoCommit(false);
+                        try {
+                            int next;
+                            try (PreparedStatement ps = conn.prepareStatement(
+                                "SELECT COALESCE(MAX(CAST(SUBSTRING(route_id, 7) "
+                                + "AS UNSIGNED)), 0) + 1 FROM routes "
+                                + "WHERE route_id REGEXP '^route-[0-9]+$'");
+                                 ResultSet rs = ps.executeQuery()) {
+                                rs.next();
+                                next = rs.getInt(1);
+                            }
+                            routeId = "route-" + next;
+
+                            try (PreparedStatement ps = conn.prepareStatement(
+                                "INSERT INTO routes (route_id, title, description, image_url, "
+                                + "difficulty, terrain, distance_km, elevation_gain_m, "
+                                + "est_time, best_season, published_by_admin) "
+                                + "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)")) {
+                                ps.setString(1, routeId);
+                                ps.setString(2, r.title());
+                                ps.setString(3, r.description());
+                                ps.setString(4, imageUrl);
+                                ps.setString(5, r.difficulty());
+                                ps.setString(6, r.terrain());
+                                ps.setDouble(7, r.distanceKm());
+                                ps.setDouble(8, r.elevationM());
+                                ps.setString(9, r.estTime());
+                                ps.setString(10, r.bestSeason());
+                                ps.setInt(11, adminId);
+                                if (ps.executeUpdate() != 1) {
+                                    throw new SQLException("Unable to publish route.");
+                                }
+                            }
+
+                            try (PreparedStatement ps = conn.prepareStatement(
+                                "INSERT INTO route_waypoints (route_id, name, type, "
+                                + "description, latitude, longitude, visit_time) "
+                                + "VALUES (?, ?, ?, ?, ?, ?, ?)")) {
+                                for (Waypoint w : r.waypoints()) {
+                                    ps.setString(1, routeId);
+                                    ps.setString(2, w.name());
+                                    ps.setString(3, w.type());
+                                    ps.setString(4, w.description());
+                                    ps.setDouble(5, w.lat());
+                                    ps.setDouble(6, w.lng());
+                                    ps.setString(7, w.time());
+                                    ps.addBatch();
+                                }
+                                ps.executeBatch();
+                            }
+                            conn.commit();
+                            committed = true;
+                        } catch (Exception e) {
+                            conn.rollback();
+                            throw e;
+                        }
+                    }
+                }
+
+                ctx.status(201);
+                ctx.json(Map.of(
+                    "status", "success",
+                    "message", "Route published successfully.",
+                    "route_id", routeId,
+                    "published_route_id", routeId,
+                    "title", r.title(),
+                    "image_url", imageUrl,
+                    "waypoint_count", r.waypoints().size()));
+            } finally {
+                if (!committed) deleteFile(uploadDir, imageUrl);
             }
         }));
 
@@ -363,17 +509,20 @@ public final class CreatorRoutes {
                         }
                         routeId = "route-" + next;
 
-                        // riders_count and rating keep the table defaults
+                        // Preserve the description and reviewing Admin.
                         try (PreparedStatement ps = conn.prepareStatement(
-                            "INSERT INTO routes (route_id, title, image_url, "
+                            "INSERT INTO routes (route_id, title, description, image_url, "
                             + "difficulty, terrain, distance_km, elevation_gain_m, "
-                            + "est_time, best_season) "
-                            + "SELECT ?, title, image_url, difficulty, terrain, "
-                            + "distance_km, elevation_gain_m, est_time, best_season "
+                            + "est_time, best_season, published_by_admin) "
+                            + "SELECT ?, title, description, image_url, difficulty, terrain, "
+                            + "distance_km, elevation_gain_m, est_time, best_season, ? "
                             + "FROM route_submissions WHERE submission_id = ?")) {
                             ps.setString(1, routeId);
-                            ps.setInt(2, id);
-                            ps.executeUpdate();
+                            ps.setInt(2, adminId);
+                            ps.setInt(3, id);
+                            if (ps.executeUpdate() != 1) {
+                                throw new ApiError(409, "Unable to publish route submission.");
+                            }
                         }
 
                         // Public API orders waypoints by waypoint_id, so insert in order

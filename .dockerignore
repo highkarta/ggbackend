@@ -1,0 +1,36 @@
+# Git files
+.git
+.gitignore
+
+# IDE configuration
+.vscode
+.idea
+.settings
+.classpath
+.project
+
+# Build output
+target
+bin
+classes
+**/*.class
+
+# Local database credentials
+resources/db.properties
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Local uploads
+uploads
+
+# Logs and temporary files
+*.log
+*.tmp
+*.bak
+
+# Operating system files
+.DS_Store
+Thumbs.db
