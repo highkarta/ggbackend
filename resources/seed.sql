@@ -1,11 +1,6 @@
--- ============================================================
--- GEAR & GHATS
 -- Default Route Seed Data
--- ============================================================
--- Run after schema.sql on a fresh database.
--- Run only once.
+-- Run only once after schema.sql on a fresh database.
 -- Contains 12 published routes and 36 route waypoints.
--- ============================================================
 
 USE gear_and_ghats;
 
@@ -13,7 +8,7 @@ START TRANSACTION;
 
 -- 1. Default Published Routes
 
-INSERT INTO routes (route_id, title, image_url, riders_count, difficulty, terrain, distance_km, elevation_gain_m, est_time, rating, best_season) VALUES
+INSERT INTO routes (route_id, title, image_url, riders_count, difficulty, terrain, distance_km, elevation_gain_m, est_time, rating, best_season) VALUES -- est_time in hours
 ('route-1', 'Ladakh Circuit', 'https://images.unsplash.com/photo-1581793745862-99fde7fa73d2?auto=format&fit=crop&w=800&q=80', 7989, 'Advanced', 'Mountain', 720, 3500, '18-20 hrs', 4.8, 'May – Oct'),
 ('route-2', 'Nilgiri Pass', 'https://images.unsplash.com/photo-1776601797809-bedcb814c290?auto=format&fit=crop&w=800&q=80', 3210, 'Intermediate', 'Gravel', 2650, 2200, '50-52 hrs', 4.6, 'Oct – Mar'),
 ('route-3', 'Manali to Leh Highway', 'https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=800&q=80', 12450, 'Expert', 'Mountain', 700, 4500, '16-18 hrs', 4.9, 'Jun – Sep'),
@@ -79,7 +74,3 @@ INSERT INTO route_waypoints (route_id, name, type, description, latitude, longit
 ('route-12', 'Pangi Valley', 'Valley', 'A remote Himalayan valley with dramatic landscapes and traditional villages.', 32.75, 76.45);
 
 COMMIT;
-
--- ============================================================
--- END OF SEED DATA
--- ============================================================
