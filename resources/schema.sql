@@ -1,16 +1,8 @@
-
--- ============================================================
--- GEAR & GHATS
 -- Database Schema
 -- Database Engine: MySQL
--- ============================================================
 -- Purpose: Initialize the database structure.
 -- Seed data: seed.sql
 -- Optional development data: demo_data.sql
---
--- This file is intended for fresh database installations.
--- It does not migrate existing table definitions.
--- ============================================================
 
 CREATE DATABASE IF NOT EXISTS gear_and_ghats;
 
@@ -85,6 +77,7 @@ CREATE TABLE IF NOT EXISTS creators (
 
 -- 5. Bikes
 
+/*
 CREATE TABLE IF NOT EXISTS bikes (
     bike_id INT AUTO_INCREMENT PRIMARY KEY,
     brand VARCHAR(50) NOT NULL,
@@ -92,13 +85,12 @@ CREATE TABLE IF NOT EXISTS bikes (
     displacement INT,
     custom_details TEXT
 );
+*/
 
 
 -- ============================================================
 -- SECTION 3: ROUTES AND WAYPOINTS
 -- ============================================================
-
--- 6. Published Routes
 
 -- 6. Published Routes
 
@@ -329,7 +321,3 @@ CREATE TABLE IF NOT EXISTS route_submission_waypoints (
         REFERENCES route_submissions(submission_id)
         ON DELETE CASCADE
 );
-
--- ============================================================
--- END OF DATABASE SCHEMA
--- ============================================================
