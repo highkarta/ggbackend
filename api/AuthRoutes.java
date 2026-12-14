@@ -30,11 +30,8 @@ public final class AuthRoutes {
 
             // Validate fields
             if (name.isBlank() || email.isBlank() || password.isBlank() || role.isBlank()) {
-
                 ctx.status(400);
-
                 ctx.json(Map.of("status", "error", "message", "Please fill in all the fields."));
-
                 return;
             }
 
@@ -51,21 +48,15 @@ public final class AuthRoutes {
             }
 
             if (password.length() < 8 || !password.matches(".*\\d.*")) {
-
                 ctx.status(400);
-
                 ctx.json(Map.of("status", "error", "message", "Password must be at least 8 characters and contain a number."));
-
                 return;
             }
 
             // Only Rider and Creator registration is allowed
             if (!role.equals("RIDER") && !role.equals("CREATOR")) {
-
                 ctx.status(400);
-
                 ctx.json(Map.of("status", "error", "message", "Invalid registration role."));
-
                 return;
             }
 
@@ -88,10 +79,8 @@ public final class AuthRoutes {
 
                         userStmt.setString(1, name);
                         userStmt.setString(2, email);
-
                         // Apply the project's +5 password transformation once
                         userStmt.setString(3, PasswordUtil.hashPassword(password));
-
                         userStmt.setString(4, role);
 
                         userStmt.executeUpdate();
@@ -110,7 +99,6 @@ public final class AuthRoutes {
                     if (role.equals("RIDER")) {
 
                         try (PreparedStatement riderStmt = conn.prepareStatement(riderSql)) {
-
                             riderStmt.setInt(1, userId);
                             riderStmt.setNull(2, java.sql.Types.VARCHAR);
 
@@ -120,7 +108,6 @@ public final class AuthRoutes {
                     } else {
 
                         try (PreparedStatement creatorStmt = conn.prepareStatement(creatorSql)) {
-
                             creatorStmt.setInt(1, userId);
                             creatorStmt.executeUpdate();
                         }
@@ -145,60 +132,43 @@ public final class AuthRoutes {
 
                     ctx.status(201);
                     ctx.header("Cache-Control", "no-store");
-
                     ctx.json(Map.of("status", "success", "message", "Account created successfully!", "token", token, "user", user));
 
                 } catch (SQLException e) {
-
                     conn.rollback();
-
                     throw e;
 
                 } finally {
-
                     conn.setAutoCommit(true);
                 }
 
             } catch (SQLException e) {
-
                 e.printStackTrace();
 
                 if ("23000".equals(e.getSQLState())) {
-
                     ctx.status(409);
-
                     ctx.json(Map.of("status", "error", "message", "An account with this email already exists."));
 
                 } else {
-
                     ctx.status(500);
-
                     ctx.json(Map.of("status", "error", "message", "Signup failed due to a database error."));
                 }
             }
         });
 
-        // ==========================================
         // USER LOGIN
         // POST /api/auth/login
-        // ==========================================
-
         app.post("/api/auth/login", ctx -> {
-
             Map<String, Object> body = ctx.bodyAsClass(Map.class);
-
             String email = getValue(body, "email").toLowerCase();
             String password = getValue(body, "password");
 
             if (email.isBlank() || password.isBlank()) {
-
                 ctx.status(400);
-
                 ctx.json(Map.of("status", "error", "message", "Email and password are required."));
-
                 return;
-
             }
+
             String sql = "SELECT user_id, name, email, password_hash, role, " + "is_active, level, exp_points, location, bio, " + "profile_image, banner_image " + "FROM users WHERE email = ?";
 
             try (Connection conn = DBConnection.getConnection(); PreparedStatement pstmt = conn.prepareStatement(sql)) {
@@ -208,11 +178,8 @@ public final class AuthRoutes {
                 try (ResultSet rs = pstmt.executeQuery()) {
 
                     if (!rs.next()) {
-
                         ctx.status(401);
-
                         ctx.json(Map.of("status", "error", "message", "Invalid email or password."));
-
                         return;
                     }
 
@@ -222,11 +189,8 @@ public final class AuthRoutes {
 
                     // Verify password using the existing +5 utility
                     if (!isActive || !PasswordUtil.verifyPassword(password, storedPassword)) {
-
                         ctx.status(401);
-
                         ctx.json(Map.of("status", "error", "message", "Invalid email or password."));
-
                         return;
                     }
 
@@ -261,39 +225,22 @@ public final class AuthRoutes {
                 }
 
             } catch (SQLException e) {
-
                 e.printStackTrace();
-
                 ctx.status(500);
-
                 ctx.json(Map.of("status", "error", "message", "Login failed due to a database error."));
             }
-
         });
 
-        // ==========================================
-        // GET ALL ROUTES
-        // GET /api/routes
-        // ==========================================
-
-
-// ==========================================
 // FETCH COMMUNITY POSTS
 // GET /api/community/posts
-// ==========================================
-
         app.get("/api/auth/me", ctx -> {
-
             ctx.header("Cache-Control", "no-store");
 
             Integer userId = AuthUtil.getUserIdFromCookie(ctx.cookie("gg_session"));
 
             if (userId == null) {
-
                 ctx.status(401);
-
                 ctx.json(Map.of("status", "error", "message", "Session expired or not authenticated."));
-
                 return;
             }
 
@@ -310,13 +257,9 @@ public final class AuthRoutes {
                 pstmt.setInt(1, userId);
 
                 try (ResultSet rs = pstmt.executeQuery()) {
-
                     if (!rs.next()) {
-
                         ctx.status(401);
-
                         ctx.json(Map.of("status", "error", "message", "User session is no longer valid."));
-
                         return;
                     }
 
@@ -337,23 +280,15 @@ public final class AuthRoutes {
                 }
 
             } catch (SQLException e) {
-
                 e.printStackTrace();
-
                 ctx.status(500);
-
                 ctx.json(Map.of("status", "error", "message", "Unable to restore user session."));
             }
         });
 
-
-        // ==========================================
         // SECURE USER LOGOUT
         // POST /api/auth/logout
-        // ==========================================
-
         app.post("/api/auth/logout", ctx -> {
-
             String token = ctx.cookie("gg_session");
 
             if (token != null) {
@@ -361,23 +296,13 @@ public final class AuthRoutes {
             }
 
             ctx.removeCookie("gg_session", "/");
-
             ctx.header("Cache-Control", "no-store");
-
             ctx.json(Map.of("status", "success", "message", "Logged out successfully."));
         });
-
-        // ==========================================
-        // CREATOR SUBMISSIONS + ADMIN APPROVAL
-        // ==========================================
-
-
     }
 
     private static String getValue(Map<String, Object> body, String key) {
-
         Object value = body.get(key);
-
         return value == null ? "" : value.toString().trim();
     }
 }
