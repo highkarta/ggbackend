@@ -1,13 +1,12 @@
 package ggbackend.api;
 
-import io.javalin.Javalin;
 import ggbackend.util.DBConnection;
+import io.javalin.Javalin;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
-
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -20,26 +19,15 @@ public final class RouteRoutes {
 
     public static void register(Javalin app) {
 
-        // ==========================================
         // GET ALL ROUTES
         // GET /api/routes
-        // ==========================================
-
         app.get("/api/routes", ctx -> {
 
-            String sql =
-                "SELECT route_id, title, image_url, riders_count, " +
-                "difficulty, terrain, distance_km, elevation_gain_m, " +
-                "est_time, rating, best_season FROM routes ORDER BY title";
-
+            String sql = "SELECT route_id, title, image_url, riders_count, " + "difficulty, terrain, distance_km, elevation_gain_m, " + "est_time, rating, best_season FROM routes ORDER BY title";
             List<Map<String, Object>> routes = new ArrayList<>();
 
-            try (Connection conn = DBConnection.getConnection();
-                 PreparedStatement pstmt = conn.prepareStatement(sql);
-                 ResultSet rs = pstmt.executeQuery()) {
-
+            try (Connection conn = DBConnection.getConnection(); PreparedStatement pstmt = conn.prepareStatement(sql); ResultSet rs = pstmt.executeQuery()) {
                 while (rs.next()) {
-
                     Map<String, Object> route = new HashMap<>();
 
                     route.put("route_id", rs.getString("route_id"));
@@ -57,60 +45,31 @@ public final class RouteRoutes {
                     routes.add(route);
                 }
 
-                ctx.json(Map.of(
-                    "status", "success",
-                    "count", routes.size(),
-                    "routes", routes
-                ));
+                ctx.json(Map.of("status", "success", "count", routes.size(), "routes", routes));
 
             } catch (SQLException e) {
-
                 e.printStackTrace();
                 ctx.status(500);
-
-                ctx.json(Map.of(
-                    "status", "error",
-                    "message", "Unable to fetch routes."
-                ));
+                ctx.json(Map.of("status", "error", "message", "Unable to fetch routes."));
             }
         });
 
-        // ==========================================
         // GET ROUTE DETAILS WITH WAYPOINTS
         // GET /api/routes/{routeId}
-        // ==========================================
-
         app.get("/api/routes/{routeId}", ctx -> {
-
             String routeId = ctx.pathParam("routeId");
+            String routeSql = "SELECT route_id, title, image_url, riders_count, " + "difficulty, terrain, distance_km, elevation_gain_m, " + "est_time, rating, best_season FROM routes WHERE route_id = ?";
+            String waypointSql = "SELECT waypoint_id, route_id, name, type, " + "description, latitude, longitude FROM route_waypoints " + "WHERE route_id = ? ORDER BY waypoint_id";
 
-            String routeSql =
-                "SELECT route_id, title, image_url, riders_count, " +
-                "difficulty, terrain, distance_km, elevation_gain_m, " +
-                "est_time, rating, best_season FROM routes WHERE route_id = ?";
-
-            String waypointSql =
-                "SELECT waypoint_id, route_id, name, type, " +
-                "description, latitude, longitude FROM route_waypoints " +
-                "WHERE route_id = ? ORDER BY waypoint_id";
-
-            try (Connection conn = DBConnection.getConnection();
-                 PreparedStatement routeStmt =
-                     conn.prepareStatement(routeSql)) {
-
+            try (Connection conn = DBConnection.getConnection(); PreparedStatement routeStmt = conn.prepareStatement(routeSql)) {
                 routeStmt.setString(1, routeId);
-
                 Map<String, Object> route = new HashMap<>();
+                List<Map<String, Object>> waypoints = new ArrayList<>();
 
                 try (ResultSet rs = routeStmt.executeQuery()) {
-
                     if (!rs.next()) {
                         ctx.status(404);
-
-                        ctx.json(Map.of(
-                            "status", "error",
-                            "message", "Route not found."
-                        ));
+                        ctx.json(Map.of("status", "error", "message", "Route not found."));
                         return;
                     }
 
@@ -127,17 +86,11 @@ public final class RouteRoutes {
                     route.put("best_season", rs.getString("best_season"));
                 }
 
-                List<Map<String, Object>> waypoints = new ArrayList<>();
-
-                try (PreparedStatement waypointStmt =
-                         conn.prepareStatement(waypointSql)) {
-
+                try (PreparedStatement waypointStmt = conn.prepareStatement(waypointSql)) {
                     waypointStmt.setString(1, routeId);
 
                     try (ResultSet rs = waypointStmt.executeQuery()) {
-
                         while (rs.next()) {
-
                             Map<String, Object> waypoint = new HashMap<>();
 
                             waypoint.put("waypoint_id", rs.getInt("waypoint_id"));
@@ -154,21 +107,11 @@ public final class RouteRoutes {
                 }
 
                 route.put("waypoints", waypoints);
-
-                ctx.json(Map.of(
-                    "status", "success",
-                    "route", route
-                ));
-
+                ctx.json(Map.of("status", "success", "route", route));
             } catch (SQLException e) {
-
                 e.printStackTrace();
                 ctx.status(500);
-
-                ctx.json(Map.of(
-                    "status", "error",
-                    "message", "Unable to fetch route details."
-                ));
+                ctx.json(Map.of("status", "error", "message", "Unable to fetch route details."));
             }
         });
     }
