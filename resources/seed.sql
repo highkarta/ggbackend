@@ -7,7 +7,6 @@ USE gear_and_ghats;
 START TRANSACTION;
 
 -- 1. Default Published Routes
-
 INSERT INTO routes (route_id, title, image_url, riders_count, difficulty, terrain, distance_km, elevation_gain_m, est_time, rating, best_season) VALUES -- est_time in hours
 ('route-1', 'Ladakh Circuit', 'https://images.unsplash.com/photo-1581793745862-99fde7fa73d2?auto=format&fit=crop&w=800&q=80', 7989, 'Advanced', 'Mountain', 720, 3500, '18-20 hrs', 4.8, 'May – Oct'),
 ('route-2', 'Nilgiri Pass', 'https://images.unsplash.com/photo-1776601797809-bedcb814c290?auto=format&fit=crop&w=800&q=80', 3210, 'Intermediate', 'Gravel', 2650, 2200, '50-52 hrs', 4.6, 'Oct – Mar'),
@@ -23,7 +22,6 @@ INSERT INTO routes (route_id, title, image_url, riders_count, difficulty, terrai
 ('route-12', 'Sach Pass Adventure', 'https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=800&q=80', 1420, 'Expert', 'Off-Road', 480, 3100, '13-15 hrs', 4.9, 'Jul – Oct');
 
 -- 2. Default Route Waypoints
-
 INSERT INTO route_waypoints (route_id, name, type, description, latitude, longitude) VALUES
 ('route-1', 'Pangong Lake', 'Lake', 'A spectacular high-altitude lake known for its changing shades of blue.', 33.7595, 78.6674),
 ('route-1', 'Nubra Valley', 'Valley', 'Explore wide valleys, mountain scenery, and the sand dunes near Hunder.', 34.6853, 77.5644),
