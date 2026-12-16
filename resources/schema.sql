@@ -1,20 +1,15 @@
--- Database Schema
 -- Database Engine: MySQL
 -- Purpose: Initialize the database structure.
 -- Seed data: seed.sql
 -- Optional development data: demo_data.sql
 
 CREATE DATABASE IF NOT EXISTS gear_and_ghats;
-
 USE gear_and_ghats;
 
 
--- ============================================================
 -- SECTION 1: USERS AND ROLES
--- ============================================================
 
 -- 1. Users
-
 CREATE TABLE IF NOT EXISTS users (
     user_id INT AUTO_INCREMENT PRIMARY KEY,
     name VARCHAR(100) NOT NULL,
@@ -32,12 +27,10 @@ CREATE TABLE IF NOT EXISTS users (
 
 
 -- 2. Riders
-
 CREATE TABLE IF NOT EXISTS riders (
     rider_id INT AUTO_INCREMENT PRIMARY KEY,
     user_id INT NOT NULL,
     license_no VARCHAR(50) UNIQUE,
-
     FOREIGN KEY (user_id)
         REFERENCES users(user_id)
         ON DELETE CASCADE
@@ -45,11 +38,9 @@ CREATE TABLE IF NOT EXISTS riders (
 
 
 -- 3. Admins
-
 CREATE TABLE IF NOT EXISTS admins (
     admin_id INT AUTO_INCREMENT PRIMARY KEY,
     user_id INT NOT NULL,
-
     FOREIGN KEY (user_id)
         REFERENCES users(user_id)
         ON DELETE CASCADE
@@ -57,64 +48,39 @@ CREATE TABLE IF NOT EXISTS admins (
 
 
 -- 4. Creators
-
 CREATE TABLE IF NOT EXISTS creators (
     creator_id INT AUTO_INCREMENT PRIMARY KEY,
     user_id INT NOT NULL,
     expertise VARCHAR(100),
     years_experience INT,
     creator_status VARCHAR(20) DEFAULT 'APPLIED',
-
     FOREIGN KEY (user_id)
         REFERENCES users(user_id)
         ON DELETE CASCADE
 );
 
 
--- ============================================================
--- SECTION 2: MOTORCYCLES
--- ============================================================
+-- SECTION 2: ROUTES AND WAYPOINTS
 
--- 5. Bikes
-
-/*
-CREATE TABLE IF NOT EXISTS bikes (
-    bike_id INT AUTO_INCREMENT PRIMARY KEY,
-    brand VARCHAR(50) NOT NULL,
-    model VARCHAR(50) NOT NULL,
-    displacement INT,
-    custom_details TEXT
-);
-*/
-
-
--- ============================================================
--- SECTION 3: ROUTES AND WAYPOINTS
--- ============================================================
-
--- 6. Published Routes
-
+-- 5. Published Routes
 CREATE TABLE IF NOT EXISTS routes (
     route_id VARCHAR(50) PRIMARY KEY,
     title VARCHAR(100) NOT NULL,
     description TEXT NULL,
     image_url VARCHAR(500),
     riders_count INT DEFAULT 0,
-
     difficulty ENUM(
         'Easy',
         'Intermediate',
         'Advanced',
         'Expert'
     ) NOT NULL,
-
     terrain VARCHAR(50),
     distance_km DOUBLE,
     elevation_gain_m DOUBLE,
     est_time VARCHAR(50),
     rating DOUBLE,
     best_season VARCHAR(50),
-
     published_by_admin INT NULL,
 
     CONSTRAINT fk_route_publishing_admin
@@ -124,8 +90,7 @@ CREATE TABLE IF NOT EXISTS routes (
 );
 
 
--- 7. Published Route Waypoints
-
+-- 6. Published Route Waypoints
 CREATE TABLE IF NOT EXISTS route_waypoints (
     waypoint_id INT AUTO_INCREMENT PRIMARY KEY,
     route_id VARCHAR(50) NOT NULL,
@@ -141,12 +106,10 @@ CREATE TABLE IF NOT EXISTS route_waypoints (
         ON DELETE CASCADE
 );
 
--- ============================================================
--- SECTION 4: COMMUNITY
--- ============================================================
 
--- 8. Community Posts and Route Reviews
+-- SECTION 3: COMMUNITY
 
+-- 7. Community Posts and Route Reviews
 CREATE TABLE IF NOT EXISTS community_posts (
     post_id INT AUTO_INCREMENT PRIMARY KEY,
     user_id INT NOT NULL,
@@ -168,13 +131,11 @@ CREATE TABLE IF NOT EXISTS community_posts (
 );
 
 
--- 9. Post Likes
-
+-- 8. Post Likes
 CREATE TABLE IF NOT EXISTS post_likes (
     post_id INT NOT NULL,
     user_id INT NOT NULL,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-
     PRIMARY KEY (post_id, user_id),
 
     FOREIGN KEY (post_id)
@@ -187,8 +148,7 @@ CREATE TABLE IF NOT EXISTS post_likes (
 );
 
 
--- 10. Post Comments
-
+-- 9. Post Comments
 CREATE TABLE IF NOT EXISTS post_comments (
     comment_id INT AUTO_INCREMENT PRIMARY KEY,
     post_id INT NOT NULL,
@@ -208,13 +168,11 @@ CREATE TABLE IF NOT EXISTS post_comments (
 );
 
 
--- 11. Post Bookmarks
-
+-- 10. Post Bookmarks
 CREATE TABLE IF NOT EXISTS post_bookmarks (
     post_id INT NOT NULL,
     user_id INT NOT NULL,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-
     PRIMARY KEY (post_id, user_id),
 
     FOREIGN KEY (post_id)
@@ -227,12 +185,9 @@ CREATE TABLE IF NOT EXISTS post_bookmarks (
 );
 
 
--- ============================================================
--- SECTION 5: CREATOR AND ADMIN WORKFLOW
--- ============================================================
+-- SECTION 4: CREATOR AND ADMIN WORKFLOW
 
--- 12. Route Submissions
-
+-- 11. Route Submissions
 CREATE TABLE IF NOT EXISTS route_submissions (
     submission_id INT AUTO_INCREMENT PRIMARY KEY,
     creator_user_id INT NOT NULL,
@@ -250,21 +205,17 @@ CREATE TABLE IF NOT EXISTS route_submissions (
     est_time VARCHAR(50) NOT NULL,
     best_season VARCHAR(50) NULL,
     image_url VARCHAR(500) NOT NULL,
-
     approval_status ENUM(
         'pending',
         'approved',
         'rejected'
     ) NOT NULL DEFAULT 'pending',
-
     admin_feedback TEXT NULL,
     reviewed_by INT NULL,
     reviewed_at DATETIME NULL,
     published_route_id VARCHAR(50) NULL,
-
     created_at DATETIME NOT NULL
         DEFAULT CURRENT_TIMESTAMP,
-
     updated_at DATETIME NOT NULL
         DEFAULT CURRENT_TIMESTAMP
         ON UPDATE CURRENT_TIMESTAMP,
@@ -298,8 +249,7 @@ CREATE TABLE IF NOT EXISTS route_submissions (
 );
 
 
--- 13. Route Submission Waypoints
-
+-- 12. Route Submission Waypoints
 CREATE TABLE IF NOT EXISTS route_submission_waypoints (
     id INT AUTO_INCREMENT PRIMARY KEY,
     submission_id INT NOT NULL,
